@@ -32,13 +32,19 @@
           <button class="nav-btn" data-view="review">
             Review <span class="pill-count accent" id="nav-due-count">0</span>
           </button>
+          <button class="nav-btn" data-view="quizzes">
+            Quizzes <span class="pill-count" id="nav-quiz-count">0</span>
+          </button>
           <button class="nav-btn" data-view="stats">Streak &amp; Sync</button>
         </nav>
 
-        <div class="header-streak" id="header-streak-pill" title="Daily target: 2 short or 1 long article">
-          <span class="flame">🔥</span>
-          <span id="header-streak-num">0</span>d
-          <span class="goal-mini" id="header-goal-mini">0%</span>
+        <div class="header-right">
+          <div class="header-streak" id="header-streak-pill" title="Daily target: 2 short or 1 long article">
+            <span class="flame">🔥</span>
+            <span id="header-streak-num">0</span>d
+            <span class="goal-mini" id="header-goal-mini">0%</span>
+          </div>
+          <div id="header-auth-slot" class="header-auth-slot"></div>
         </div>
       </div>
     </header>
@@ -137,11 +143,19 @@
                 <a id="reader-original-link" href="#" target="_blank" rel="noopener noreferrer" class="btn secondary hidden">
                   Open Original Article ↗
                 </a>
-                <button id="btn-mark-article-done" class="btn primary hidden">
-                  ✓ Mark Read &amp; Add to Streak
-                </button>
+                <div class="btn-row" style="margin-top:0">
+                  <button id="btn-take-quiz" class="btn accent hidden" type="button">
+                    📝 Take ETS Quiz (3 Qs)
+                  </button>
+                  <button id="btn-mark-article-done" class="btn primary hidden" type="button">
+                    ✓ Mark Read &amp; Add to Streak
+                  </button>
+                </div>
               </div>
             </article>
+
+            <!-- Post-Reading ETS GRE Comprehension Quiz -->
+            <section id="reader-quiz-panel" class="reader-quiz-panel hidden" aria-label="Post-reading ETS comprehension quiz"></section>
           </div>
 
           <!-- Desktop Side Inspector / Mobile Bottom Sheet -->
@@ -247,6 +261,36 @@
         <div id="review-stage" class="review-stage"></div>
       </section>
 
+      <!-- VIEW 4B: ETS QUIZ HISTORY (RIGHT / WRONG REVIEW) -->
+      <section id="view-quizzes" class="view">
+        <div class="section-header">
+          <div>
+            <h2>ETS Comprehension Quiz History</h2>
+            <p class="muted">Revisit every past quiz attempt, inspect right and wrong answers with passage evidence, and retry missed questions.</p>
+          </div>
+        </div>
+
+        <div id="quiz-history-stats" class="stats-grid"></div>
+
+        <div class="toolbar">
+          <div class="filter-chips" id="quiz-result-filters">
+            <button class="chip active" data-qrfilter="all">All Attempts</button>
+            <button class="chip" data-qrfilter="wrong">✕ Wrong Answers Only</button>
+            <button class="chip" data-qrfilter="right">✓ Right Answers Only</button>
+          </div>
+          <div class="toolbar-actions">
+            <select id="quiz-type-filter" class="select-input" aria-label="Filter by ETS question type">
+              <option value="all">All 3 ETS Question Types</option>
+              <option value="main_idea_or_function">1. Main Idea / Function</option>
+              <option value="word_in_context">2. Word in Context</option>
+              <option value="detail">3. Detail Question</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="quiz-history-content"></div>
+      </section>
+
       <!-- VIEW 5: STREAK CALENDAR, BACKUP & HOSTING -->
       <section id="view-stats" class="view">
         <div class="section-header">
@@ -283,9 +327,14 @@
           <div id="heatmap-grid" class="heatmap-grid"></div>
         </div>
 
+        <div class="panel">
+          <h3>Google SSO &amp; Cloud History Sync</h3>
+          <div id="cloud-sync-panel"></div>
+        </div>
+
         <div class="panel two-col">
           <div>
-            <h3>Cross-Device Sync (Phone ↔ Desktop)</h3>
+            <h3>Manual Backup (JSON / CSV)</h3>
             <p class="muted-small">
               Because LexisDaily runs free on GitHub Pages with no subscription server, all data is stored privately in your browser. Export a JSON backup to transfer progress to your phone, or export CSV for Anki.
             </p>
@@ -343,6 +392,10 @@
         <span class="mnav-icon">🎙️</span>
         <span>Review</span>
         <span class="mnav-badge hidden" id="mnav-due-badge">0</span>
+      </button>
+      <button class="mnav-btn" data-view="quizzes">
+        <span class="mnav-icon">📝</span>
+        <span>Quizzes</span>
       </button>
       <button class="mnav-btn" data-view="stats">
         <span class="mnav-icon">🔥</span>
@@ -425,10 +478,46 @@
     </div>
   </div>
 
+  <!-- Modal: Google SSO / Firebase Setup -->
+  <div id="modal-sso-setup" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-sso-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-sso-title">Connect Google SSO (Free Firebase Sync)</h3>
+        <button class="icon-btn" data-close-modal="modal-sso-setup">✕</button>
+      </div>
+      <p class="muted-small">
+        Because LexisDaily runs free on GitHub Pages with no custom backend, Google Sign-In uses your own free-tier Firebase project (Spark plan) to store your reading, vocabulary, and quiz history privately in Firestore.
+      </p>
+      <ol class="sso-steps">
+        <li>Create a project at <strong>console.firebase.google.com</strong> and register a Web App (<code>&lt;/&gt;</code>) to get your <code>firebaseConfig</code>.</li>
+        <li>In <strong>Authentication → Sign-in method</strong>, enable <strong>Google</strong>, and under <strong>Settings → Authorized domains</strong> add <code id="sso-current-origin">harsha63.github.io</code>.</li>
+        <li>In <strong>Firestore Database → Rules</strong>, allow each signed-in user to read/write only their own path:
+          <pre class="code-snippet">match /users/{userId}/{document=**} {
+  allow read, write: if request.auth != null &amp;&amp; request.auth.uid == userId;
+}</pre>
+        </li>
+      </ol>
+      <div class="insp-section">
+        <label class="field-label" for="sso-config-input">Paste <code>firebaseConfig</code> JSON or JS snippet</label>
+        <textarea id="sso-config-input" rows="6" class="text-input" placeholder='{"apiKey": "AIza...", "authDomain": "...", "projectId": "...", "appId": "..."}'></textarea>
+      </div>
+      <div class="btn-row">
+        <button id="btn-sso-save-signin" class="btn primary" type="button">Save Config &amp; Sign in with Google</button>
+        <button id="btn-sso-clear" class="btn ghost" type="button">Clear Saved Config</button>
+      </div>
+      <p class="muted-small" style="margin-top:10px">
+        Tip: To avoid pasting this on every device, paste the config object into <code>firebase-config.js</code> in your repository.
+      </p>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
+  <script src="./firebase-config.js"></script>
   <script src="./dictionary.js"></script>
+  <script src="./quiz.js"></script>
+  <script src="./auth-sync.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

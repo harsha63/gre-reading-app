@@ -24,6 +24,8 @@
     dailyProgress: {},     // { "YYYY-MM-DD": { short: 0, long: 0, articles: [] } }
     customArticles: [],    // Pasted or live-fetched articles persisted locally
     vocab: [],             // [{ id, word, phonetic, pos, meaning, context, example, synonyms, sourceTitle, sourceUrl, createdAt, srs }]
+    quizHistory: [],       // [{ id, articleId, articleTitle, source, sourceKey, completedAt, generator, score, total, answers }]
+    quizCache: {},         // { [articleId]: { generator, questions, generatedAt } }
     totalReviews: 0,
     settings: {
       readerTheme: "paper",
@@ -63,9 +65,41 @@
     }
   }
 
-  function saveState() {
+  function saveState({ skipCloud = false } = {}) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     updateBadges();
+    if (!skipCloud && typeof AuthSyncService !== "undefined") {
+      AuthSyncService.scheduleCloudSave();
+    }
+  }
+
+  function applyStateFromCloud(mergedState) {
+    state = {
+      ...defaultState(),
+      ...mergedState,
+      settings: { ...defaultState().settings, ...(mergedState.settings || {}) },
+    };
+    saveState({ skipCloud: true });
+    const box = document.getElementById("reader-article-box");
+    if (box) {
+      box.classList.remove("theme-paper", "theme-sepia", "theme-night");
+      box.classList.add(`theme-${state.settings.readerTheme || "paper"}`);
+    }
+    document.querySelectorAll(".segmented .seg-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.theme === (state.settings.readerTheme || "paper"));
+    });
+    const body = document.getElementById("reader-body");
+    if (body) {
+      body.style.setProperty("--reader-font-size", `${state.settings.readerFontSize || 18}px`);
+    }
+    renderStreakHero();
+    renderCards();
+    renderVocab();
+    renderStats();
+    if (typeof QuizService !== "undefined") {
+      QuizService.renderQuizHistoryView();
+      if (currentArticle) QuizService.resetPanelForArticle(currentArticle);
+    }
   }
 
   function localDateKey(date = new Date()) {
@@ -440,17 +474,25 @@
     } else {
       histEl.innerHTML = state.readHistory
         .slice(0, 30)
-        .map(
-          (h) => `
+        .map((h) => {
+          const quizAttempt =
+            typeof QuizService !== "undefined" ? QuizService.getLatestAttemptForArticle(h.id) : null;
+          const quizBadge = quizAttempt
+            ? `<span class="badge ${quizAttempt.score === quizAttempt.total ? "free-badge" : "length-long"}">Quiz ${quizAttempt.score}/${quizAttempt.total}</span>`
+            : "";
+          return `
           <div class="history-item">
             <div>
-              <strong>${esc(h.title)}</strong>
+              <strong>${esc(h.title)}</strong> ${quizBadge}
               <div class="muted-small">${esc(h.source)} · ${esc(h.lengthType)} · ${esc(h.status)} on ${esc(formatDate(h.completedAt))}</div>
             </div>
-            <button class="btn ghost" data-action="reopen" data-id="${esc(h.id)}">Open</button>
+            <div class="btn-row" style="margin-top:0">
+              <button class="btn ghost" data-action="reopen" data-id="${esc(h.id)}">Open</button>
+              <button class="btn secondary" data-action="quiz-reopen" data-id="${esc(h.id)}">${quizAttempt ? "Review Quiz" : "Take Quiz"}</button>
+            </div>
           </div>
-        `
-        )
+        `;
+        })
         .join("");
     }
   }
@@ -498,6 +540,16 @@
       origLink.classList.add("hidden");
     }
 
+    const quizBtn = document.getElementById("btn-take-quiz");
+    if (quizBtn) {
+      quizBtn.classList.remove("hidden");
+      const prevAttempt =
+        typeof QuizService !== "undefined" ? QuizService.getLatestAttemptForArticle(article.id) : null;
+      quizBtn.textContent = prevAttempt
+        ? `📝 ETS Quiz (${prevAttempt.score}/${prevAttempt.total})`
+        : "📝 Take ETS Quiz (3 Qs)";
+    }
+
     const doneBtn = document.getElementById("btn-mark-article-done");
     doneBtn.classList.remove("hidden");
     const isRead = state.readArticleIds.includes(article.id);
@@ -507,6 +559,71 @@
     doneBtn.disabled = isRead;
 
     closeWordInspector();
+    if (typeof QuizService !== "undefined") {
+      QuizService.resetPanelForArticle(article);
+    }
+  }
+
+  function openArticleWithHighlight(article, paragraphIndex = 0, quote = "") {
+    if (!article) return;
+    if (!currentArticle || currentArticle.id !== article.id) {
+      openArticleInReader(article, { switchTab: true });
+    } else {
+      switchView("reader");
+    }
+    setTimeout(() => {
+      const bodyEl = document.getElementById("reader-body");
+      if (!bodyEl) return;
+      bodyEl.querySelectorAll("p.quiz-evidence-highlight").forEach((el) => {
+        el.classList.remove("quiz-evidence-highlight");
+      });
+      const targetPara =
+        bodyEl.querySelector(`p[data-pidx="${paragraphIndex}"]`) ||
+        bodyEl.querySelector("p");
+      if (targetPara) {
+        targetPara.classList.add("quiz-evidence-highlight");
+        targetPara.scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => targetPara.classList.remove("quiz-evidence-highlight"), 4500);
+      }
+      if (quote) {
+        showToast(`Highlighted paragraph ${Number(paragraphIndex) + 1}`);
+      }
+    }, 80);
+  }
+
+  async function saveWordFromQuiz({ word, context, meaning, article }) {
+    const clean = DictionaryService.cleanWord(word);
+    if (!clean) return;
+    let phonetic = "";
+    let pos = "contextual";
+    let example = "";
+    let synonyms = [];
+    try {
+      const data = await DictionaryService.lookup(clean);
+      if (data) {
+        phonetic = data.phonetic || "";
+        const bestIdx = DictionaryService.pickBestSenseIndex(clean, data.meanings || [], context || "");
+        const m = data.meanings?.[bestIdx] || data.meanings?.[0];
+        if (m) {
+          pos = m.partOfSpeech || pos;
+          synonyms = m.synonyms || [];
+          example = m.apiExample || "";
+        }
+      }
+    } catch (_) {
+      // Offline fallback
+    }
+    saveVocabEntry({
+      word: clean,
+      phonetic,
+      pos,
+      meaning: meaning || "",
+      context: context || "",
+      example,
+      synonyms,
+      sourceTitle: article?.title || "",
+      sourceUrl: article?.url || "",
+    });
   }
 
   function extractSentenceAround(paragraphText, targetWord) {
@@ -1083,6 +1200,8 @@
     const due = state.vocab.filter(isWordDue).length;
     document.getElementById("nav-vocab-count").textContent = state.vocab.length;
     document.getElementById("nav-due-count").textContent = due;
+    const quizBadge = document.getElementById("nav-quiz-count");
+    if (quizBadge) quizBadge.textContent = (state.quizHistory || []).length;
     const mb = document.getElementById("mnav-due-badge");
     mb.textContent = due;
     mb.classList.toggle("hidden", due === 0);
@@ -1100,8 +1219,11 @@
       renderReviewStage();
     } else if (viewName === "vocab") {
       renderVocab();
+    } else if (viewName === "quizzes" && typeof QuizService !== "undefined") {
+      QuizService.renderQuizHistoryView();
     } else if (viewName === "stats") {
       renderStats();
+      if (typeof AuthSyncService !== "undefined") AuthSyncService.updateAuthUi();
     }
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -1142,6 +1264,11 @@
 
       if (btn.dataset.action === "read" || btn.dataset.action === "reopen") {
         openArticleInReader(article);
+      } else if (btn.dataset.action === "quiz-reopen") {
+        openArticleInReader(article);
+        if (typeof QuizService !== "undefined") {
+          QuizService.openQuizForArticle(article, { autoScroll: true });
+        }
       } else if (btn.dataset.action === "complete") {
         recordArticleCompletion(article);
       } else if (btn.dataset.action === "skip") {
@@ -1190,12 +1317,20 @@
       saveState();
     });
 
+    document.getElementById("btn-take-quiz").addEventListener("click", () => {
+      if (!currentArticle || typeof QuizService === "undefined") return;
+      QuizService.openQuizForArticle(currentArticle, { autoScroll: true });
+    });
+
     document.getElementById("btn-mark-article-done").addEventListener("click", () => {
       if (!currentArticle) return;
       recordArticleCompletion(currentArticle);
       const btn = document.getElementById("btn-mark-article-done");
       btn.textContent = "✓ Counted Today";
       btn.disabled = true;
+      if (typeof QuizService !== "undefined" && !QuizService.getLatestAttemptForArticle(currentArticle.id)) {
+        QuizService.openQuizForArticle(currentArticle, { autoScroll: true });
+      }
     });
 
     // Word inspector controls
@@ -1453,6 +1588,10 @@
         renderCards();
         renderVocab();
         renderStats();
+        if (typeof QuizService !== "undefined") {
+          QuizService.renderQuizHistoryView();
+          if (currentArticle) QuizService.resetPanelForArticle(currentArticle);
+        }
         showToast("Backup imported successfully!");
       } catch (_) {
         showToast("Invalid backup JSON file.");
@@ -1486,6 +1625,39 @@
       renderStats();
       showToast("Read & skipped article history cleared.");
     });
+
+    // Quiz history filters
+    document.getElementById("quiz-result-filters").addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (!chip || typeof QuizService === "undefined") return;
+      QuizService.setHistoryFilters({ resultFilter: chip.dataset.qrfilter });
+    });
+
+    document.getElementById("quiz-type-filter").addEventListener("change", (e) => {
+      if (typeof QuizService === "undefined") return;
+      QuizService.setHistoryFilters({ typeFilter: e.target.value });
+    });
+
+    // Google SSO / Firebase setup modal
+    document.getElementById("btn-sso-save-signin").addEventListener("click", async () => {
+      if (typeof AuthSyncService === "undefined") return;
+      const raw = document.getElementById("sso-config-input").value;
+      const cfg = AuthSyncService.parseFirebaseConfigText(raw);
+      if (!cfg) {
+        return showToast("Invalid Firebase config. Include apiKey, authDomain, projectId, and appId.");
+      }
+      AuthSyncService.saveLocalConfig(cfg);
+      document.getElementById("modal-sso-setup").classList.add("hidden");
+      await AuthSyncService.signInWithGoogle();
+    });
+
+    document.getElementById("btn-sso-clear").addEventListener("click", () => {
+      if (typeof AuthSyncService === "undefined") return;
+      AuthSyncService.clearLocalConfig();
+      document.getElementById("sso-config-input").value = "";
+      AuthSyncService.updateAuthUi();
+      showToast("Saved Firebase config cleared from this browser.");
+    });
   }
 
   // ---------- Bootstrap ----------
@@ -1512,11 +1684,37 @@
       .getElementById("reader-body")
       .style.setProperty("--reader-font-size", `${state.settings.readerFontSize || 18}px`);
 
+    if (typeof QuizService !== "undefined") {
+      QuizService.init({
+        getState: () => state,
+        saveState,
+        getAllArticles,
+        openArticleWithHighlight,
+        saveWordFromQuiz,
+        showToast,
+        updateBadges,
+        switchView,
+      });
+    }
+
+    if (typeof AuthSyncService !== "undefined") {
+      AuthSyncService.init({
+        defaultState,
+        getState: () => state,
+        applyStateFromCloud,
+        showToast,
+        switchView,
+      });
+    }
+
     bindEvents();
     updateBadges();
     renderStreakHero();
     renderCards();
     renderVocab();
+    if (typeof QuizService !== "undefined") {
+      QuizService.renderQuizHistoryView();
+    }
     renderStats();
 
     // Pre-select first starter article so Reader tab is ready if clicked directly

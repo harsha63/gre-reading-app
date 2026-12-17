@@ -34,7 +34,18 @@ A zero-subscription static web app built for GRE reading consistency, contextual
    - **Type Meaning** & **Flashcard Flip** modes.
    - **Text-to-Speech (`🔊`)** for pronouncing words, contexts, examples, and full passages.
 
-5. **Mobile View & PWA**
+5. **ETS GRE-Style Post-Reading Quiz & Right/Wrong Review History (`quiz.js`)**
+   - After reading any article, take a 3-question ETS-style quiz covering:
+     1. **Main Idea or Function of a Sentence**
+     2. **Meaning of a Word in Context** (with 1-click **Save to Vocabulary Vault**)
+     3. **Detail Question**
+   - Includes curated ETS sets for starter articles, automatic Gemini AI generation when an optional API key is set in Settings, and an offline/live passage analyzer fallback for RSS and pasted articles.
+   - Dedicated **Quizzes** tab tracks overall & per-category accuracy, lets you filter **Wrong Answers Only** or **Right Answers Only**, inspect passage evidence, jump back to highlight the paragraph in the Reader, and practice missed questions again.
+
+6. **Google SSO & Cloud History Sync (`auth-sync.js`, `firebase-config.js`)**
+   - Sign in with Google (Firebase Authentication + Cloud Firestore) to automatically merge and sync your reading streak, completed/skipped articles, Vocabulary Vault, SM-2 progress, and ETS quiz right/wrong history across laptop and phone.
+
+7. **Mobile View & PWA**
    - Responsive mobile layout with a thumb-friendly bottom navigation bar and bottom-sheet word inspector.
    - Includes `manifest.json` so you can **Add to Home Screen** on iOS or Android.
 
@@ -68,16 +79,17 @@ python3 scripts/fetch_articles.py
 
 ## Areas to Explore & Next Steps
 
-### a. Enabling Google Sign-In / SSO (Cross-Device Sync)
-Currently, all reading streaks, history, and vocabulary live in `localStorage` with JSON export/import. To support seamless login and cloud sync across desktop and mobile without managing custom auth servers:
-1. **Pick a free-tier Auth + DB backend** such as **Firebase Authentication + Firestore** or **Supabase Auth + Postgres** (both work directly from a static GitHub Pages frontend using their browser SDKs).
-2. **Configure Google OAuth**:
-   - Create an OAuth 2.0 Web Client in **Google Cloud Console** and add `https://harsha63.github.io` as an authorized JavaScript origin.
-   - Enable the **Google** provider in Firebase/Supabase and paste the Client ID & Secret.
-3. **Sync user state**:
-   - Add a `Sign in with Google` button in the header (`index.html` / `app.js`).
-   - On sign-in, sync `readArticleIds`, `dailyProgress`, `vocab`, and SM-2 `srs` fields to the user's cloud document/row (merging with any existing `localStorage` progress on first login).
-   - *(Optional)* Add GitHub or Apple SSO later using the same Firebase/Supabase provider setup.
+### a. Configuring Google SSO (Firebase Auth + Firestore Sync)
+Google Sign-In and cloud sync are built in via `auth-sync.js` and `firebase-config.js`:
+1. Create a free Firebase project at [console.firebase.google.com](https://console.firebase.google.com) and register a **Web App** (`</>`) to obtain `firebaseConfig`.
+2. In **Authentication → Sign-in method**, enable **Google**, and add `harsha63.github.io` (and `localhost` for local testing) under **Authentication → Settings → Authorized domains**.
+3. In **Firestore Database → Rules**, restrict each user to their own document:
+   ```
+   match /users/{userId}/{document=**} {
+     allow read, write: if request.auth != null && request.auth.uid == userId;
+   }
+   ```
+4. Either click **Sign in** in the app header and paste your `firebaseConfig` JSON/JS snippet into the setup modal, or set `window.LEXIS_FIREBASE_CONFIG` in `firebase-config.js` so it works across all your devices automatically.
 
 ### b. Monitoring User Analytics for Public Distribution
 If you distribute LexisDaily to other GRE students, choose privacy-friendly analytics that work on static sites:

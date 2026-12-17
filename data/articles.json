@@ -20,6 +20,64 @@
         "Unlike coral reefs that endure for millennia, individual hydrothermal vents are strikingly ephemeral. Tectonic shifts can seal a fissure overnight, cutting off the hydrogen sulfide plumes that sustain tube worms and vent crabs. Yet surveys consistently corroborate a surprising observation: when a new vent erupts kilometers away, specialized larvae colonize the site with remarkable alacrity.",
         "Researchers once speculated that deep-sea currents carried larvae randomly across the abyssal plain, a specious explanation given the sheer paucity of vents relative to the vastness of the ocean floor. More recent empirical sampling reveals a subtler mechanism. Intermediate thermal plumes act as buoyant highways, lifting dormant larvae into predictable geostrophic currents that sweep along mid-ocean ridges.",
         "Understanding this dispersal network helps ameliorate fears that isolated seabed disturbance would have purely local consequences. Because disparate vent fields share genetic lineages across hundreds of kilometers, damage at a single ridge segment could reverberate through distant populations—making cautious stewardship essential before industrial extraction proliferates."
+      ],
+      "questions": [
+        {
+          "id": "sciam01-q1",
+          "type": "main_idea_or_function",
+          "typeLabel": "Main Idea / Function of a Sentence",
+          "subtype": "sentence_function",
+          "targetParagraph": 2,
+          "targetSentence": "Researchers once speculated that deep-sea currents carried larvae randomly across the abyssal plain, a specious explanation given the sheer paucity of vents relative to the vastness of the ocean floor.",
+          "prompt": "In paragraph 3, what is the primary function of the sentence: \"Researchers once speculated that deep-sea currents carried larvae randomly across the abyssal plain, a specious explanation given the sheer paucity of vents relative to the vastness of the ocean floor\"?",
+          "options": [
+            "To demonstrate that abyssal spreading centers have more coral species than previously estimated",
+            "To dismiss an earlier hypothesis as implausible before introducing the empirical dispersal mechanism",
+            "To argue that geostrophic currents prevent specialized larvae from reaching newly erupted vents",
+            "To question whether hydrothermal vent ecosystems depend on chemosynthetic microbes at all",
+            "To provide historical evidence that industrial seabed extraction has already disrupted vent habitats"
+          ],
+          "correctIndex": 1,
+          "explanation": "Paragraph 2 raises the puzzle of how vent larvae colonize distant new vents rapidly. This sentence introduces and rejects the older 'random drift' theory because vents are too sparse on the ocean floor, setting up the next sentences' empirical explanation via intermediate thermal plumes.",
+          "evidenceQuote": "More recent empirical sampling reveals a subtler mechanism. Intermediate thermal plumes act as buoyant highways, lifting dormant larvae into predictable geostrophic currents that sweep along mid-ocean ridges."
+        },
+        {
+          "id": "sciam01-q2",
+          "type": "word_in_context",
+          "typeLabel": "Word in Context",
+          "targetParagraph": 1,
+          "targetWord": "ephemeral",
+          "targetSentence": "Unlike coral reefs that endure for millennia, individual hydrothermal vents are strikingly ephemeral.",
+          "prompt": "In paragraph 2, the word \"ephemeral\" most nearly means:",
+          "options": [
+            "Geologically impenetrable",
+            "Short-lived and transient",
+            "Chemically toxic",
+            "Uniformly distributed",
+            "Biologically barren"
+          ],
+          "correctIndex": 1,
+          "explanation": "The sentence explicitly contrasts hydrothermal vents with coral reefs 'that endure for millennia,' and the following sentence notes that tectonic shifts can seal a fissure overnight. Thus, 'ephemeral' means lasting for a very short time.",
+          "evidenceQuote": "Unlike coral reefs that endure for millennia, individual hydrothermal vents are strikingly ephemeral. Tectonic shifts can seal a fissure overnight..."
+        },
+        {
+          "id": "sciam01-q3",
+          "type": "detail",
+          "typeLabel": "Detail",
+          "targetParagraph": 3,
+          "targetSentence": "Because disparate vent fields share genetic lineages across hundreds of kilometers, damage at a single ridge segment could reverberate through distant populations—making cautious stewardship essential before industrial extraction proliferates.",
+          "prompt": "According to the passage, why could localized disturbance at a single mid-ocean ridge segment affect hydrothermal ecosystems far away?",
+          "options": [
+            "Solar radiation no longer reaches deep-ocean mineral chimneys after seabed drilling",
+            "Tube worms migrate across coral reefs whenever hydrogen sulfide levels drop",
+            "Separated vent fields are genetically linked across long distances by larval dispersal",
+            "Random abyssal currents carry toxic mining debris exclusively toward shallow coastal reefs",
+            "Tectonic shifts seal all nearby fissures whenever industrial extraction begins"
+          ],
+          "correctIndex": 2,
+          "explanation": "Paragraph 4 states directly that disparate vent fields 'share genetic lineages across hundreds of kilometers,' meaning harm to one ridge segment could ripple through distant populations connected by that dispersal network.",
+          "evidenceQuote": "Because disparate vent fields share genetic lineages across hundreds of kilometers, damage at a single ridge segment could reverberate through distant populations"
+        }
       ]
     },
     {
@@ -40,6 +98,64 @@
         "Economic historians caution against interpreting this lag as an aberration. During the late nineteenth century, factories that replaced steam engines with electric dynamos initially saw output barely budge. Only after managers redesigned floor plans around decentralized machines did efficiency gains materialize. The dichotomy between invention and reorganization often spans decades.",
         "In contemporary services, piecemeal adoption can even exacerbate friction. When legacy compliance workflows remain obdurate while front-office tools accelerate, bottlenecks simply migrate downstream. Firms that bolster software budgets without rethinking incentives find that marginal savings are swiftly eroded by coordination overhead.",
         "A more pragmatic lens treats general-purpose technologies not as turnkey miracles, but as raw infrastructure requiring institutional adaptation. Once complementary skills and governance structures mature, today's seemingly equivocal returns may well precipitate a broader inflection in living standards."
+      ],
+      "questions": [
+        {
+          "id": "econ01-q1",
+          "type": "main_idea_or_function",
+          "typeLabel": "Main Idea / Function of a Sentence",
+          "subtype": "sentence_function",
+          "targetParagraph": 1,
+          "targetSentence": "During the late nineteenth century, factories that replaced steam engines with electric dynamos initially saw output barely budge.",
+          "prompt": "Why does the author mention late-nineteenth-century factories replacing steam engines with electric dynamos in paragraph 2?",
+          "options": [
+            "To show that electric dynamos were technologically inferior to steam engines in early logistics",
+            "To offer historical precedent demonstrating that new technologies require organizational redesign before boosting productivity",
+            "To prove that modern software adoption will take exactly a century to affect retail firms",
+            "To argue that aggregate labor productivity statistics are inherently unreliable during industrial shifts",
+            "To contrast manufacturing floor plans with contemporary compliance workflows that cannot be automated"
+          ],
+          "correctIndex": 1,
+          "explanation": "Paragraph 2 invokes the electrification lag to reassure readers that the current gap between software adoption and macro productivity is not an aberration—gains emerged only after managers reorganized factory workflows around the new technology.",
+          "evidenceQuote": "Only after managers redesigned floor plans around decentralized machines did efficiency gains materialize. The dichotomy between invention and reorganization often spans decades."
+        },
+        {
+          "id": "econ01-q2",
+          "type": "word_in_context",
+          "typeLabel": "Word in Context",
+          "targetParagraph": 2,
+          "targetWord": "obdurate",
+          "targetSentence": "When legacy compliance workflows remain obdurate while front-office tools accelerate, bottlenecks simply migrate downstream.",
+          "prompt": "In paragraph 3, the word \"obdurate\" most nearly means:",
+          "options": [
+            "Transparent and streamlined",
+            "Financially lucrative",
+            "Unchanging and resistant to reform",
+            "Temporarily suspended",
+            "Easily replicated"
+          ],
+          "correctIndex": 2,
+          "explanation": "The sentence contrasts 'obdurate' legacy compliance workflows with front-office tools that 'accelerate.' Because those legacy workflows refuse to adapt, bottlenecks shift downstream—meaning 'obdurate' here denotes stubborn resistance to change.",
+          "evidenceQuote": "When legacy compliance workflows remain obdurate while front-office tools accelerate, bottlenecks simply migrate downstream."
+        },
+        {
+          "id": "econ01-q3",
+          "type": "detail",
+          "typeLabel": "Detail",
+          "targetParagraph": 2,
+          "targetSentence": "Firms that bolster software budgets without rethinking incentives find that marginal savings are swiftly eroded by coordination overhead.",
+          "prompt": "According to paragraph 3, what outcome occurs when companies increase software spending without revising organizational incentives?",
+          "options": [
+            "Front-office employees immediately abandon algorithmic scheduling tools",
+            "Small efficiency gains are quickly offset by added coordination costs",
+            "Legacy compliance workflows automatically reorganize around decentralized tools",
+            "Aggregate labor productivity surges before complementary skills mature",
+            "Technologists revise their forecasts downward to match nineteenth-century output"
+          ],
+          "correctIndex": 1,
+          "explanation": "Paragraph 3 states that firms bolstering software budgets without rethinking incentives 'find that marginal savings are swiftly eroded by coordination overhead.'",
+          "evidenceQuote": "Firms that bolster software budgets without rethinking incentives find that marginal savings are swiftly eroded by coordination overhead."
+        }
       ]
     },
     {
@@ -65,6 +181,64 @@
         "A more empirical strategy focuses on targeted diversification rather than wholesale autarky. By mapping single-point bottlenecks in critical sectors such as pharmaceuticals and grid transformers, planners can identify where modest strategic stockpiles or alternate rail and sea corridors yield the greatest protective value. In this framework, resilience is measured not by the total elimination of foreign trade, but by the system's capacity to absorb shocks without cascading failure.",
         "Infrastructure investments on land are also altering the strategic calculus. New intermodal rail links, upgraded port automation, and regional customs harmonization can ameliorate congestion when primary canals face droughts or security slowdowns. Yet physical concrete is only half the equation; equally decisive are legal agreements governing transit rights, dispute arbitration, and emergency cargo prioritization.",
         "Ultimately, the debate over global trade routes mirrors a broader question about how societies manage interdependence. Absolute insulation is an anachronism in an interconnected biosphere and economy, yet blind faith in uninterrupted efficiency has proven equally perilous. Navigating the decades ahead will demand both diplomatic acumen and institutional humility: recognizing that the arteries of world commerce are neither immutable nor self-maintaining, and must be continuously reinforced through patient, unglamorous cooperation."
+      ],
+      "questions": [
+        {
+          "id": "atl01-q1",
+          "type": "main_idea_or_function",
+          "typeLabel": "Main Idea / Function of a Sentence",
+          "subtype": "main_idea",
+          "targetParagraph": 6,
+          "targetSentence": "A more empirical strategy focuses on targeted diversification rather than wholesale autarky.",
+          "prompt": "Which of the following best expresses the main idea of the passage?",
+          "options": [
+            "Maritime insurance underwriters should be regulated internationally so shipping premiums remain stable during regional conflicts",
+            "Because global supply chains are inherently fragile, nations must pursue complete domestic manufacturing self-sufficiency",
+            "Recent disruptions show maritime chokepoints remain critical vulnerabilities that require targeted diversification, infrastructure, and sustained cooperation rather than wholesale autarky",
+            "Modern naval patrols have become entirely obsolete due to low-cost aerial drones and medieval-style coastal toll gates",
+            "Short-term quarterly profit margins will prevent shipping companies from ever adopting secondary suppliers or parallel inventories"
+          ],
+          "correctIndex": 2,
+          "explanation": "The passage examines the fragility of maritime chokepoints (paras 1–5), rejects complete domestic reshoring/autarky as illusory (para 6), and advocates targeted diversification, land/legal infrastructure, and ongoing diplomatic cooperation (paras 7–9).",
+          "evidenceQuote": "A more empirical strategy focuses on targeted diversification rather than wholesale autarky... Navigating the decades ahead will demand both diplomatic acumen and institutional humility"
+        },
+        {
+          "id": "atl01-q2",
+          "type": "word_in_context",
+          "typeLabel": "Word in Context",
+          "targetParagraph": 5,
+          "targetWord": "specious",
+          "targetSentence": "However, that prescription often rests on a specious view of industrial geography.",
+          "prompt": "In paragraph 6, the word \"specious\" most nearly means:",
+          "options": [
+            "Exhaustively documented",
+            "Geographically expansive",
+            "Superficially plausible yet flawed",
+            "Politically nonpartisan",
+            "Economically indispensable"
+          ],
+          "correctIndex": 2,
+          "explanation": "Paragraph 6 argues that aggressive reshoring sounds decisive on the surface but fails because even domestic factories rely on globally concentrated inputs—delivering only 'ostensible self-sufficiency.' 'Specious' means appearing true or sound at first glance while actually being misleading.",
+          "evidenceQuote": "However, that prescription often rests on a specious view of industrial geography... delivering only ostensible self-sufficiency."
+        },
+        {
+          "id": "atl01-q3",
+          "type": "detail",
+          "typeLabel": "Detail",
+          "targetParagraph": 5,
+          "targetSentence": "Even factories located deep inside continental borders depend on disparate inputs—rare-earth catalysts, precision optics, specialized polymers—whose extraction and refining remain concentrated in a handful of basins worldwide.",
+          "prompt": "According to paragraph 6, why does attempting to replicate every tier of production domestically fail to guarantee true industrial insulation?",
+          "options": [
+            "Inland factories lack access to intermodal rail corridors and automated port cranes",
+            "Critical raw and refined inputs remain geographically concentrated in a few regions globally",
+            "Multilateral naval patrols prohibit inland nations from maintaining strategic stockpiles",
+            "Quarterly margin pressures prevent domestic firms from hiring risk-averse underwriters",
+            "Consumers in inland cities prefer imported grain and semiconductors over domestic goods"
+          ],
+          "correctIndex": 1,
+          "explanation": "Paragraph 6 notes that even interior factories depend on specialized inputs (rare-earth catalysts, precision optics, polymers) whose extraction and refining occur in only a handful of basins worldwide.",
+          "evidenceQuote": "Even factories located deep inside continental borders depend on disparate inputs—rare-earth catalysts, precision optics, specialized polymers—whose extraction and refining remain concentrated in a handful of basins worldwide."
+        }
       ]
     },
     {
@@ -90,6 +264,64 @@
         "Such balanced scholarship does not dilute moral clarity; on the contrary, it strengthens analytical precision. Recognizing the complex constraints under which historical actors reasoned—economic scarcity, institutional censorship, incomplete scientific knowledge—prevents reductive caricatures. At the same time, refusing to treat historical context as absolution preserves our capacity to evaluate arguments on their enduring coherence and human cost.",
         "As digital archives continue to proliferate, readers enjoy unprecedented access to forgotten pamphlets, translations, and marginalia. Yet abundance of text does not automatically cultivate wisdom. Without patient, fastidious reading habits—the willingness to linger over unfamiliar syntax, verify dubious attributions, and distinguish apocryphal anecdotes from corroborated evidence—vast databases merely accelerate superficial skimming.",
         "The enduring value of the humanities lies precisely in this disciplined slowness. By training readers to hold disparate interpretations in mind without rushing toward premature certainty, literary and historical study nurtures intellectual humility. In an age that rewards instant commentary over sustained reflection, learning how to listen across centuries remains an indispensable civic craft."
+      ],
+      "questions": [
+        {
+          "id": "ald01-q1",
+          "type": "main_idea_or_function",
+          "typeLabel": "Main Idea / Function of a Sentence",
+          "subtype": "sentence_function",
+          "targetParagraph": 2,
+          "targetSentence": "History is seldom monolithic; nearly every era contained iconoclasts who challenged prevailing orthodoxy, demonstrating that moral critique was rarely unthinkable even when it remained unpopular.",
+          "prompt": "In paragraph 3, what is the primary function of the sentence: \"History is seldom monolithic; nearly every era contained iconoclasts who challenged prevailing orthodoxy, demonstrating that moral critique was rarely unthinkable even when it remained unpopular\"?",
+          "options": [
+            "To validate the claim that seventeenth-century pamphleteers lacked modern ethical vocabulary",
+            "To counter the pure historicist assumption that past eras shared an unchallenged consensus",
+            "To explain why surviving manuscripts are less reliable than modern digital archives",
+            "To urge scholars to exclude canonical works in favor of satirical broadsides",
+            "To demonstrate that moral critique was always widely celebrated by contemporaries"
+          ],
+          "correctIndex": 1,
+          "explanation": "Paragraph 3 critiques 'pure historicism' for treating past consensus as a closed, self-justifying world. This sentence supports that critique by pointing out that internal dissenters existed in nearly every era, showing moral questioning was possible at the time.",
+          "evidenceQuote": "When scholars venerate past consensus as an enclosed, self-justifying world, they risk excusing cruelty as mere convention... History is seldom monolithic"
+        },
+        {
+          "id": "ald01-q2",
+          "type": "word_in_context",
+          "typeLabel": "Word in Context",
+          "targetParagraph": 1,
+          "targetWord": "assiduous",
+          "targetSentence": "Careful philology, in this view, demands assiduous attention to what an author could plausibly have meant within a specific linguistic community.",
+          "prompt": "In paragraph 2, the word \"assiduous\" most nearly means:",
+          "options": [
+            "Dismissive and skeptical",
+            "Diligent and painstaking",
+            "Spontaneous and intuitive",
+            "Polemical and partisan",
+            "Cursory and rapid"
+          ],
+          "correctIndex": 1,
+          "explanation": "Paired with 'Careful philology' and reconstructing exact meaning within a historical linguistic community, 'assiduous' means showing great care, thoroughness, and perseverance.",
+          "evidenceQuote": "Careful philology, in this view, demands assiduous attention to what an author could plausibly have meant"
+        },
+        {
+          "id": "ald01-q3",
+          "type": "detail",
+          "typeLabel": "Detail",
+          "targetParagraph": 3,
+          "targetSentence": "Rather, new readers notice structural tensions within old texts—moments where a narrator's ostensible confidence cracks, revealing unacknowledged contradictions in the society that produced it.",
+          "prompt": "According to paragraph 4, why do previously neglected diaries, letters, and broadsides sometimes gain prominence in literary canons?",
+          "options": [
+            "Critics eventually abandon all stylistic standards in favor of informal memoirs",
+            "Digital databases automatically rank obscure pamphlets higher than classical treatises",
+            "Later readers uncover internal tensions and unacknowledged social contradictions within older works",
+            "University seminars require every generation to replace canonical texts out of caprice",
+            "Early narrators deliberately encoded hidden contemporary slogans inside their manuscripts"
+          ],
+          "correctIndex": 2,
+          "explanation": "Paragraph 4 explains that shifts in literary reception are 'not simple caprice'; rather, new readers identify structural tensions where a text reveals unacknowledged contradictions in its parent society.",
+          "evidenceQuote": "This shifting reception is not simple caprice. Rather, new readers notice structural tensions within old texts—moments where a narrator's ostensible confidence cracks, revealing unacknowledged contradictions in the society that produced it."
+        }
       ]
     },
     {
@@ -110,6 +342,64 @@
         "Shade alone accounts for only part of a tree's cooling benefit; evapotranspiration—the release of water vapor through leaf pores—absorbs substantial ambient energy. However, when compacted street soils restrict root growth and starve trees of moisture, drought-stressed foliage closes its stomata, sharply curbing evaporative cooling precisely during peak heat waves.",
         "Street geometry can either bolster or undermine canopy performance. In narrow masonry canyons with sluggish airflow, overly dense branches occasionally trap warm exhaust near street level at night, producing modest nocturnal warming even while cutting midday glare. Conversely, staggered plantings paired with permeable pavement allow hot air to vent upward.",
         "Urban foresters increasingly favor empirical microclimate modeling over one-size-fits-all targets. Selecting drought-tolerant native species and expanding underground soil volumes may lack the visual drama of ribbon-cutting ceremonies, yet such unglamorous engineering proves decisive in turning fragile saplings into durable thermal shields."
+      ],
+      "questions": [
+        {
+          "id": "sciam02-q1",
+          "type": "main_idea_or_function",
+          "typeLabel": "Main Idea / Function of a Sentence",
+          "subtype": "sentence_function",
+          "targetParagraph": 2,
+          "targetSentence": "In narrow masonry canyons with sluggish airflow, overly dense branches occasionally trap warm exhaust near street level at night, producing modest nocturnal warming even while cutting midday glare.",
+          "prompt": "In paragraph 3, why does the author include the sentence about \"narrow masonry canyons with sluggish airflow\"?",
+          "options": [
+            "To demonstrate that urban tree planting increases overall daytime heat across entire cities",
+            "To illustrate a counterintuitive condition in which canopy density can locally hinder nighttime cooling",
+            "To prove that permeable pavement eliminates the need for native tree species",
+            "To argue that midday shade is less important than street-level exhaust emissions",
+            "To suggest that municipal climate sensors malfunction near tall masonry buildings"
+          ],
+          "correctIndex": 1,
+          "explanation": "The paragraph opens by stating that street geometry can 'either bolster or undermine canopy performance.' This sentence gives a specific example of how dense canopies in narrow streets can trap heat at night, qualifying uniform planting assumptions.",
+          "evidenceQuote": "Street geometry can either bolster or undermine canopy performance. In narrow masonry canyons with sluggish airflow, overly dense branches occasionally trap warm exhaust near street level at night"
+        },
+        {
+          "id": "sciam02-q2",
+          "type": "word_in_context",
+          "typeLabel": "Word in Context",
+          "targetParagraph": 0,
+          "targetWord": "commensurate",
+          "targetSentence": "Municipal climate plans frequently treat tree planting as a uniform remedy for urban heat islands, promising commensurate temperature drops for every newly planted sapling.",
+          "prompt": "In paragraph 1, the word \"commensurate\" most nearly means:",
+          "options": [
+            "Unpredictable",
+            "Proportionate",
+            "Negligible",
+            "Nocturnal",
+            "Controversial"
+          ],
+          "correctIndex": 1,
+          "explanation": "Municipal plans treat planting as a 'uniform remedy,' assuming each sapling yields a matching, proportionate drop in temperature—before sensor data reveals a more complex reality.",
+          "evidenceQuote": "treat tree planting as a uniform remedy for urban heat islands, promising commensurate temperature drops for every newly planted sapling."
+        },
+        {
+          "id": "sciam02-q3",
+          "type": "detail",
+          "typeLabel": "Detail",
+          "targetParagraph": 1,
+          "targetSentence": "However, when compacted street soils restrict root growth and starve trees of moisture, drought-stressed foliage closes its stomata, sharply curbing evaporative cooling precisely during peak heat waves.",
+          "prompt": "According to paragraph 2, what reduces a street tree's evaporative cooling capacity during extreme heat waves?",
+          "options": [
+            "Overly dense branches blocking sunlight from reaching permeable pavement",
+            "Midday glare damaging leaf pores on drought-tolerant native species",
+            "Compacted soils limiting root access to moisture, causing leaves to close their stomata",
+            "Staggered plantings venting water vapor upward before it cools the street",
+            "High-resolution sensors disrupting root development in dense neighborhoods"
+          ],
+          "correctIndex": 2,
+          "explanation": "Paragraph 2 explains that compacted soils restrict root growth and moisture uptake, prompting drought-stressed leaves to close their stomata and curb evapotranspiration during peak heat.",
+          "evidenceQuote": "when compacted street soils restrict root growth and starve trees of moisture, drought-stressed foliage closes its stomata, sharply curbing evaporative cooling"
+        }
       ]
     },
     {
@@ -130,6 +420,64 @@
         "From an accounting standpoint, deferring upkeep creates an illusion of thrift. A municipality can trim annual operating outlays with little immediate outcry, leaving successors to confront structural fatigue years later. Yet engineering economics is unforgiving: minor surface fissures left unsealed allow moisture intrusion that accelerates decay exponentially, turning modest upkeep into ruinous capital replacement.",
         "Economists call this pattern an implicit off-balance-sheet debt. Unlike municipal bonds, deferred maintenance carries no transparent coupon rate, making it easy for planners to vacillate while assets deteriorate. Only when emergency closures disrupt commuters or freight corridors does the true cost become undeniable.",
         "Reforming capital governance requires changing what gets measured. Independent asset registries that publish annual condition scores—alongside lifecycle cost audits—help mitigate short-term bias by making silent depreciation visible to voters and bondholders alike."
+      ],
+      "questions": [
+        {
+          "id": "econ02-q1",
+          "type": "main_idea_or_function",
+          "typeLabel": "Main Idea / Function of a Sentence",
+          "subtype": "main_idea",
+          "targetParagraph": 0,
+          "targetSentence": "This political asymmetry fosters a chronic dearth of preventive maintenance across both wealthy and developing economies.",
+          "prompt": "Which statement best captures the central idea of the passage?",
+          "options": [
+            "Developing economies lack the engineering expertise needed to seal minor surface fissures before water mains burst",
+            "Municipal bonds should be banned from financing new transit lines until all existing bridges are replaced",
+            "Political visibility incentives encourage governments to defer maintenance at exponential long-term cost, a bias that transparent condition reporting can help counteract",
+            "Voters consistently punish elected officials who reduce annual operating outlays in public budgets",
+            "Emergency commuter closures are less expensive than publishing annual lifecycle cost audits"
+          ],
+          "correctIndex": 2,
+          "explanation": "The passage traces how political rewards for visible new projects cause chronic under-maintenance (para 1), how neglected repairs compound exponentially as hidden debt (paras 2–3), and how independent condition registries and audits can curb short-term bias (para 4).",
+          "evidenceQuote": "This political asymmetry fosters a chronic dearth of preventive maintenance... Independent asset registries that publish annual condition scores—alongside lifecycle cost audits—help mitigate short-term bias"
+        },
+        {
+          "id": "econ02-q2",
+          "type": "word_in_context",
+          "typeLabel": "Word in Context",
+          "targetParagraph": 0,
+          "targetWord": "dearth",
+          "targetSentence": "This political asymmetry fosters a chronic dearth of preventive maintenance across both wealthy and developing economies.",
+          "prompt": "In paragraph 1, the word \"dearth\" most nearly means:",
+          "options": [
+            "Surplus",
+            "Scarcity",
+            "Audit",
+            "Mandate",
+            "Transparency"
+          ],
+          "correctIndex": 1,
+          "explanation": "Because politicians gain electoral gratitude from visible new projects rather than invisible upkeep, preventive maintenance suffers a chronic shortage or scarcity ('dearth').",
+          "evidenceQuote": "Public budgets rarely reward invisibility... This political asymmetry fosters a chronic dearth of preventive maintenance"
+        },
+        {
+          "id": "econ02-q3",
+          "type": "detail",
+          "typeLabel": "Detail",
+          "targetParagraph": 2,
+          "targetSentence": "Unlike municipal bonds, deferred maintenance carries no transparent coupon rate, making it easy for planners to vacillate while assets deteriorate.",
+          "prompt": "According to paragraph 3, why does deferred maintenance function like an \"implicit off-balance-sheet debt\"?",
+          "options": [
+            "It appears on municipal bond ledgers with an unusually low interest coupon rate",
+            "It obligates future budgets without showing an explicit financing cost until failures occur",
+            "It is legally excluded from all independent asset registries and lifecycle cost audits",
+            "It forces freight corridors to pay higher tolls before transit lines are inaugurated",
+            "It eliminates annual operating outlays permanently rather than deferring them"
+          ],
+          "correctIndex": 1,
+          "explanation": "Paragraph 3 explains that deferred maintenance lacks a visible coupon rate like municipal bonds, allowing planners to delay action as assets decay until emergency disruptions expose the true liability.",
+          "evidenceQuote": "Unlike municipal bonds, deferred maintenance carries no transparent coupon rate, making it easy for planners to vacillate while assets deteriorate."
+        }
       ]
     },
     {
@@ -150,6 +498,64 @@
         "Satellite gravimetry now confirms what well drillers have long observed firsthand: in several major agricultural basins, extraction far outpaces natural recharge. As water tables sink, pumping requires deeper wells and markedly more electricity, squeezing smaller farms first and exacerbating rural inequality.",
         "Early regulatory attempts often faltered because groundwater is notoriously difficult to monitor without intrusive metering. Growers rightly feared that unilateral cuts would leave compliant neighbors watching others pump from the same shared lens. Without credible enforcement, collective restraint remained elusive.",
         "Encouragingly, a handful of basin authorities have broken the deadlock through transparent satellite accounting paired with flexible water-credit trading. By guaranteeing long-term allocations rather than mandating rigid crop choices, such pragmatic compacts align private survival with hydrological limits."
+      ],
+      "questions": [
+        {
+          "id": "atl02-q1",
+          "type": "main_idea_or_function",
+          "typeLabel": "Main Idea / Function of a Sentence",
+          "subtype": "sentence_function",
+          "targetParagraph": 2,
+          "targetSentence": "Growers rightly feared that unilateral cuts would leave compliant neighbors watching others pump from the same shared lens.",
+          "prompt": "In paragraph 3, what is the role of the sentence: \"Growers rightly feared that unilateral cuts would leave compliant neighbors watching others pump from the same shared lens\"?",
+          "options": [
+            "To criticize smaller farms for refusing to adopt mechanized borehole drilling",
+            "To explain the collective-action obstacle that undermined early groundwater conservation efforts",
+            "To show that satellite gravimetry cannot measure extraction across shared aquifers",
+            "To argue that rigid crop mandates are more effective than water-credit trading",
+            "To suggest that rural inequality was caused primarily by seasonal rainfall fluctuations"
+          ],
+          "correctIndex": 1,
+          "explanation": "Paragraph 3 explains why early regulatory attempts faltered: without reliable monitoring and credible enforcement, individual farmers feared sacrificing water only for neighbors to extract from the shared aquifer.",
+          "evidenceQuote": "Early regulatory attempts often faltered... Without credible enforcement, collective restraint remained elusive."
+        },
+        {
+          "id": "atl02-q2",
+          "type": "word_in_context",
+          "typeLabel": "Word in Context",
+          "targetParagraph": 0,
+          "targetWord": "capricious",
+          "targetSentence": "For much of the twentieth century, mechanized borehole drilling appeared to liberate farmers from the capricious rhythm of seasonal rainfall.",
+          "prompt": "In paragraph 1, the word \"capricious\" most nearly means:",
+          "options": [
+            "Bountiful",
+            "Mechanized",
+            "Unpredictable",
+            "Regulatory",
+            "Consistent"
+          ],
+          "correctIndex": 2,
+          "explanation": "Borehole drilling freed farmers from relying on uncertain, erratic seasonal rainfall by tapping steady deep aquifers—so 'capricious' means unpredictable or variable.",
+          "evidenceQuote": "mechanized borehole drilling appeared to liberate farmers from the capricious rhythm of seasonal rainfall."
+        },
+        {
+          "id": "atl02-q3",
+          "type": "detail",
+          "typeLabel": "Detail",
+          "targetParagraph": 3,
+          "targetSentence": "Encouragingly, a handful of basin authorities have broken the deadlock through transparent satellite accounting paired with flexible water-credit trading.",
+          "prompt": "According to paragraph 4, how have some basin authorities successfully encouraged compliance with groundwater limits?",
+          "options": [
+            "By banning export crops and requiring uniform seasonal planting schedules",
+            "By subsidizing electricity costs so smaller farms can drill deeper wells",
+            "By combining open satellite monitoring with tradable long-term water allocations",
+            "By replacing intrusive metering with voluntary nonbinding conservation pledges",
+            "By disconnecting rural agricultural basins from urban water markets"
+          ],
+          "correctIndex": 2,
+          "explanation": "Paragraph 4 states that successful authorities paired transparent satellite accounting with flexible water-credit trading, guaranteeing long-term allocations instead of dictating rigid crop choices.",
+          "evidenceQuote": "transparent satellite accounting paired with flexible water-credit trading. By guaranteeing long-term allocations rather than mandating rigid crop choices..."
+        }
       ]
     },
     {
@@ -170,6 +576,64 @@
         "The reason lies in the asymmetrical nature of linguistic change. An original work anchors a language's history, bending future usage around its idioms. A translation, by contrast, is written in the living vernacular of its translator's own moment, making its stylistic choices uniquely vulnerable to shifting taste.",
         "Because no single rendering can preserve syntax, acoustic rhythm, cultural allusion, and lexical precision simultaneously, every translator must choose which dimension to sacrifice. A hyper-literal version may honor dictionary sense while proving inimical to the music of the line; a freer adaptation may sing effortlessly while muting historical strangeness.",
         "Far from rendering translation futile, this inherent imperfection makes it endlessly generative. Each new translation functions as a fresh critical reading, revealing facets of a text that earlier interpreters overlooked and reminding us that meaning lives in perpetual motion between languages."
+      ],
+      "questions": [
+        {
+          "id": "ald02-q1",
+          "type": "main_idea_or_function",
+          "typeLabel": "Main Idea / Function of a Sentence",
+          "subtype": "sentence_function",
+          "targetParagraph": 1,
+          "targetSentence": "An original work anchors a language's history, bending future usage around its idioms.",
+          "prompt": "In paragraph 2, what purpose does the sentence \"An original work anchors a language's history, bending future usage around its idioms\" serve?",
+          "options": [
+            "It illustrates why nineteenth-century English poetry is rarely read in classrooms today",
+            "It establishes a contrast explaining why source texts retain vitality while translations quickly seem dated",
+            "It argues that classical poets intentionally avoided using vernacular idioms",
+            "It demonstrates that dictionary precision matters more than acoustic rhythm in translation",
+            "It refutes the claim that languages undergo significant change across centuries"
+          ],
+          "correctIndex": 1,
+          "explanation": "Paragraph 2 explains the paradox posed in paragraph 1: originals shape future usage of their language, whereas translations ('by contrast') are tied to the passing vernacular of the translator's era and therefore date quickly.",
+          "evidenceQuote": "An original work anchors a language's history, bending future usage around its idioms. A translation, by contrast, is written in the living vernacular of its translator's own moment..."
+        },
+        {
+          "id": "ald02-q2",
+          "type": "word_in_context",
+          "typeLabel": "Word in Context",
+          "targetParagraph": 2,
+          "targetWord": "inimical",
+          "targetSentence": "A hyper-literal version may honor dictionary sense while proving inimical to the music of the line; a freer adaptation may sing effortlessly while muting historical strangeness.",
+          "prompt": "In paragraph 3, the word \"inimical\" most nearly means:",
+          "options": [
+            "Essential",
+            "Identical",
+            "Hostile or harmful",
+            "Subordinate",
+            "Indifferent"
+          ],
+          "correctIndex": 2,
+          "explanation": "The sentence contrasts honoring dictionary sense with harming 'the music of the line,' mirroring how a freer adaptation sings while muting historical strangeness. 'Inimical' means unfriendly, adverse, or harmful to.",
+          "evidenceQuote": "A hyper-literal version may honor dictionary sense while proving inimical to the music of the line"
+        },
+        {
+          "id": "ald02-q3",
+          "type": "detail",
+          "typeLabel": "Detail",
+          "targetParagraph": 3,
+          "targetSentence": "Each new translation functions as a fresh critical reading, revealing facets of a text that earlier interpreters overlooked and reminding us that meaning lives in perpetual motion between languages.",
+          "prompt": "According to paragraph 4, why does the impossibility of a single perfect translation make the craft worthwhile?",
+          "options": [
+            "Translators can eventually eliminate all cultural allusions and historical strangeness",
+            "Each subsequent rendering acts as a new interpretation that uncovers previously missed aspects of the work",
+            "Modern vernacular English preserves classical syntax more faithfully than nineteenth-century English",
+            "Readers prefer stiff and archaic versions when comparing multiple editions side by side",
+            "Original works cease to influence their native language once translated"
+          ],
+          "correctIndex": 1,
+          "explanation": "Paragraph 4 concludes that translation's imperfection makes it 'endlessly generative' because each new translation serves as a fresh critical reading that illuminates overlooked facets of the original.",
+          "evidenceQuote": "Each new translation functions as a fresh critical reading, revealing facets of a text that earlier interpreters overlooked"
+        }
       ]
     }
   ]

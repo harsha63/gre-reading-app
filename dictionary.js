@@ -370,6 +370,10 @@ const DictionaryService = (() => {
     return 0;
   }
 
+  function getSeedVocab() {
+    return seedVocab;
+  }
+
   return {
     init,
     cleanWord,
@@ -378,5 +382,6 @@ const DictionaryService = (() => {
     generateExampleSentence,
     generateWithOptionalGemini,
     scoreSpokenMeaning,
+    getSeedVocab,
   };
 })();
