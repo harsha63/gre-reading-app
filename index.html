@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#172A45" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>LexisDaily — GRE Reading &amp; Vocabulary Studio</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">L</div>
+          <div>
+            <h1 class="brand-title">LexisDaily</h1>
+            <p class="brand-sub">GRE Reading Streak &amp; Contextual Vocab</p>
+          </div>
+        </div>
+
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <button class="nav-btn active" data-view="today">Today</button>
+          <button class="nav-btn" data-view="reader">Reader</button>
+          <button class="nav-btn" data-view="vocab">
+            Vocab <span class="pill-count" id="nav-vocab-count">0</span>
+          </button>
+          <button class="nav-btn" data-view="review">
+            Review <span class="pill-count accent" id="nav-due-count">0</span>
+          </button>
+          <button class="nav-btn" data-view="stats">Streak &amp; Sync</button>
+        </nav>
+
+        <div class="header-streak" id="header-streak-pill" title="Daily target: 2 short or 1 long article">
+          <span class="flame">🔥</span>
+          <span id="header-streak-num">0</span>d
+          <span class="goal-mini" id="header-goal-mini">0%</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- VIEW 1: TODAY'S ARTICLE CARDS -->
+      <section id="view-today" class="view active">
+        <!-- Daily Streak Hero -->
+        <div class="streak-hero">
+          <div class="streak-hero-left">
+            <div class="eyebrow">Daily Reading Goal · 2 Short or 1 Long</div>
+            <div class="streak-headline">
+              <span class="streak-big" id="hero-streak-days">0 Day Streak</span>
+              <span class="goal-status-badge" id="hero-goal-badge">0 / 1.0 Goal</span>
+            </div>
+            <p class="streak-detail" id="hero-streak-detail">
+              Read 2 short articles (~3–6 min each) or 1 long essay (~7+ min) today to extend your streak.
+            </p>
+          </div>
+          <div class="streak-hero-right">
+            <div class="progress-track" aria-label="Daily goal progress">
+              <div class="progress-fill" id="hero-progress-fill" style="width: 0%"></div>
+            </div>
+            <div class="daily-tally">
+              <span>Short: <strong id="today-short-count">0</strong></span>
+              <span>Long: <strong id="today-long-count">0</strong></span>
+              <span>Best: <strong id="best-streak-num">0</strong>d</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Source Filter & Live Feed Controls -->
+        <div class="toolbar">
+          <div class="filter-chips" id="source-filters">
+            <button class="chip active" data-source="all">All 4 Sources</button>
+            <button class="chip" data-source="sciam">Scientific American</button>
+            <button class="chip" data-source="economist">The Economist</button>
+            <button class="chip" data-source="atlantic">Atlantic World</button>
+            <button class="chip" data-source="aldaily">AL Daily</button>
+          </div>
+          <div class="toolbar-actions">
+            <select id="length-filter" class="select-input" aria-label="Filter by article length">
+              <option value="all">Short &amp; Long</option>
+              <option value="short">Short Only (0.5x)</option>
+              <option value="long">Long Only (1.0x)</option>
+            </select>
+            <button id="btn-refresh-feeds" class="btn secondary">↻ Live Refresh</button>
+            <button id="btn-open-paste" class="btn primary">+ Paste Article</button>
+          </div>
+        </div>
+
+        <div id="feed-status-banner" class="status-banner hidden"></div>
+
+        <!-- Daily Unread Free Article Cards -->
+        <div id="cards-grid" class="cards-grid"></div>
+
+        <!-- Read History (Never Repeated) -->
+        <details class="history-panel" id="read-history-panel">
+          <summary>
+            <span>Completed &amp; Skipped Articles (<span id="history-count">0</span>) — Guaranteed Never Repeated</span>
+          </summary>
+          <div id="history-list" class="history-list"></div>
+        </details>
+      </section>
+
+      <!-- VIEW 2: INTERACTIVE ARTICLE READER -->
+      <section id="view-reader" class="view">
+        <div class="reader-layout" id="reader-layout">
+          <div class="reader-column">
+            <div class="reader-topbar">
+              <button id="btn-back-today" class="btn ghost">← Back to Cards</button>
+              <div class="reader-controls">
+                <button id="btn-reader-tts" class="btn secondary" title="Listen to passage">🔊 Listen</button>
+                <div class="segmented" aria-label="Reader theme">
+                  <button class="seg-btn active" data-theme="paper">Paper</button>
+                  <button class="seg-btn" data-theme="sepia">Sepia</button>
+                  <button class="seg-btn" data-theme="night">Night</button>
+                </div>
+                <button id="btn-font-dec" class="btn ghost" aria-label="Decrease font size">A-</button>
+                <button id="btn-font-inc" class="btn ghost" aria-label="Increase font size">A+</button>
+              </div>
+            </div>
+
+            <article id="reader-article-box" class="reader-article theme-paper">
+              <div class="reader-meta" id="reader-meta">
+                <span class="badge source-badge">Select an article or paste text</span>
+              </div>
+              <h2 class="reader-title" id="reader-title">Interactive GRE Reader</h2>
+              <p class="reader-hint">
+                Tap or click <strong>any word</strong> in the passage to inspect its contextual meaning, hear pronunciation, generate a GRE example sentence, and save it to your Vocabulary Vault.
+              </p>
+              <div class="reader-body" id="reader-body"></div>
+
+              <div class="reader-footer-actions" id="reader-footer-actions">
+                <a id="reader-original-link" href="#" target="_blank" rel="noopener noreferrer" class="btn secondary hidden">
+                  Open Original Article ↗
+                </a>
+                <button id="btn-mark-article-done" class="btn primary hidden">
+                  ✓ Mark Read &amp; Add to Streak
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Desktop Side Inspector / Mobile Bottom Sheet -->
+          <aside class="word-inspector hidden" id="word-inspector" aria-label="Word lookup inspector">
+            <div class="inspector-header">
+              <div>
+                <div class="inspector-word-row">
+                  <h3 id="insp-word">Word</h3>
+                  <span id="insp-phonetic" class="phonetic"></span>
+                  <button id="btn-insp-speak" class="icon-btn" title="Pronounce word" aria-label="Pronounce word">🔊</button>
+                </div>
+                <div id="insp-dict-source" class="muted-small"></div>
+              </div>
+              <button id="btn-close-inspector" class="icon-btn" aria-label="Close word inspector">✕</button>
+            </div>
+
+            <div class="inspector-body">
+              <div class="insp-section">
+                <label class="field-label">Select Contextual Sense</label>
+                <div id="insp-senses" class="sense-list"></div>
+              </div>
+
+              <div class="insp-section">
+                <label class="field-label" for="insp-pos">Part of Speech</label>
+                <input id="insp-pos" type="text" class="text-input" placeholder="e.g. adjective" />
+              </div>
+
+              <div class="insp-section">
+                <label class="field-label" for="insp-meaning">Meaning (editable for exact context)</label>
+                <textarea id="insp-meaning" rows="2" class="text-input" placeholder="Enter or refine meaning..."></textarea>
+              </div>
+
+              <div class="insp-section">
+                <label class="field-label" for="insp-context">Context from Article</label>
+                <textarea id="insp-context" rows="3" class="text-input"></textarea>
+              </div>
+
+              <div class="insp-section">
+                <div class="label-row">
+                  <label class="field-label" for="insp-example">Generated Example Sentence</label>
+                  <div class="mini-actions">
+                    <button id="btn-regen-example" class="link-btn" type="button">↻ Regenerate</button>
+                    <button id="btn-ai-context" class="link-btn hidden" type="button">✨ AI Nuance</button>
+                  </div>
+                </div>
+                <textarea id="insp-example" rows="3" class="text-input"></textarea>
+              </div>
+
+              <button id="btn-save-vocab" class="btn primary full-width">
+                + Save to Vocabulary Vault
+              </button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- VIEW 3: VOCABULARY VAULT -->
+      <section id="view-vocab" class="view">
+        <div class="section-header">
+          <div>
+            <h2>Vocabulary Vault</h2>
+            <p class="muted">Words collected from your reading with meanings, article context, and generated GRE examples.</p>
+          </div>
+          <div class="section-actions">
+            <button id="btn-quick-add-word" class="btn primary">+ Add Word</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <input id="vocab-search" type="search" class="text-input search-input" placeholder="Search word, meaning, or context..." />
+          <div class="filter-chips" id="vocab-filters">
+            <button class="chip active" data-vfilter="all">All</button>
+            <button class="chip" data-vfilter="due">Due Now</button>
+            <button class="chip" data-vfilter="learning">Learning</button>
+            <button class="chip" data-vfilter="mastered">Mastered</button>
+          </div>
+        </div>
+
+        <div id="vocab-list" class="vocab-grid"></div>
+      </section>
+
+      <!-- VIEW 4: SPACED REPETITION & VOICE REVIEW -->
+      <section id="view-review" class="view">
+        <div class="section-header">
+          <div>
+            <h2>Spaced Repetition Review</h2>
+            <p class="muted" id="review-subtitle">SM-2 active recall with Speech-to-Text and Text-to-Speech.</p>
+          </div>
+          <div class="section-actions">
+            <label class="toggle-label">
+              <input type="checkbox" id="toggle-cram-mode" />
+              <span>Practice All (ignore schedule)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="mode-switcher" role="tablist" aria-label="Review recall mode">
+          <button class="mode-btn active" data-rmode="speak">🎙️ Speak Meaning</button>
+          <button class="mode-btn" data-rmode="type">⌨️ Type Meaning</button>
+          <button class="mode-btn" data-rmode="flip">🃏 Flashcard Flip</button>
+        </div>
+
+        <div id="review-stage" class="review-stage"></div>
+      </section>
+
+      <!-- VIEW 5: STREAK CALENDAR, BACKUP & HOSTING -->
+      <section id="view-stats" class="view">
+        <div class="section-header">
+          <div>
+            <h2>Streak Analytics, Sync &amp; Hosting</h2>
+            <p class="muted">Track your 28-day reading consistency, export/import between phone and laptop, and configure audio/AI options.</p>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Current Streak</div>
+            <div class="stat-value" id="stat-streak">0 days</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Articles Completed</div>
+            <div class="stat-value" id="stat-articles">0</div>
+            <div class="stat-sub" id="stat-split">0 short · 0 long</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Vocabulary Saved</div>
+            <div class="stat-value" id="stat-vocab">0</div>
+            <div class="stat-sub" id="stat-mastered">0 mastered</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Reviews Completed</div>
+            <div class="stat-value" id="stat-reviews">0</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Last 28 Days Consistency</h3>
+          <p class="muted-small">Green = Daily goal complete (2 short or 1 long) · Amber = Partial (1 short) · Gray = Rest/Missed</p>
+          <div id="heatmap-grid" class="heatmap-grid"></div>
+        </div>
+
+        <div class="panel two-col">
+          <div>
+            <h3>Cross-Device Sync (Phone ↔ Desktop)</h3>
+            <p class="muted-small">
+              Because LexisDaily runs free on GitHub Pages with no subscription server, all data is stored privately in your browser. Export a JSON backup to transfer progress to your phone, or export CSV for Anki.
+            </p>
+            <div class="btn-row">
+              <button id="btn-export-json" class="btn secondary">⬇ Export Backup (.json)</button>
+              <label class="btn secondary file-btn">
+                ⬆ Import Backup (.json)
+                <input id="input-import-json" type="file" accept="application/json" hidden />
+              </label>
+              <button id="btn-export-csv" class="btn ghost">⬇ Export Vocab (.csv)</button>
+            </div>
+          </div>
+
+          <div>
+            <h3>Audio &amp; Optional AI Enhancement</h3>
+            <div class="insp-section">
+              <label class="field-label" for="setting-tts-rate">Speech Speed (<span id="tts-rate-label">1.0x</span>)</label>
+              <input id="setting-tts-rate" type="range" min="0.7" max="1.3" step="0.1" value="1.0" />
+            </div>
+            <div class="insp-section">
+              <label class="field-label" for="setting-gemini-key">Optional Free Gemini API Key (stored locally only)</label>
+              <input id="setting-gemini-key" type="password" class="text-input" placeholder="Optional: AIza... for contextual nuance" />
+            </div>
+            <button id="btn-save-settings" class="btn primary">Save Preferences</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Free Hosting on GitHub Pages + Automated Daily Feed</h3>
+          <p class="muted-small">
+            This repository includes <code>.github/workflows/daily-articles.yml</code> and <code>scripts/fetch_articles.py</code>. When hosted on GitHub Pages (100% free, zero subscription), GitHub Actions automatically refreshes <code>data/articles.json</code> daily, verifies free access without subscription, filters out paywalled articles, and classifies Short vs. Long passages.
+          </p>
+          <div class="btn-row">
+            <button id="btn-reset-demo" class="btn danger-outline">Reset Read History Only</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <button class="mnav-btn active" data-view="today">
+        <span class="mnav-icon">📰</span>
+        <span>Today</span>
+      </button>
+      <button class="mnav-btn" data-view="reader">
+        <span class="mnav-icon">📖</span>
+        <span>Reader</span>
+      </button>
+      <button class="mnav-btn" data-view="vocab">
+        <span class="mnav-icon">🗂️</span>
+        <span>Vocab</span>
+      </button>
+      <button class="mnav-btn" data-view="review">
+        <span class="mnav-icon">🎙️</span>
+        <span>Review</span>
+        <span class="mnav-badge hidden" id="mnav-due-badge">0</span>
+      </button>
+      <button class="mnav-btn" data-view="stats">
+        <span class="mnav-icon">🔥</span>
+        <span>Streak</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal: Paste / Import Custom Article -->
+  <div id="modal-paste" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-paste-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-paste-title">Paste Article for Interactive Reading</h3>
+        <button class="icon-btn" data-close-modal="modal-paste">✕</button>
+      </div>
+      <p class="muted-small">
+        Opened a free article in another tab? Paste its text here to tap unknown words, capture sentence context, and auto-detect Short vs. Long credit.
+      </p>
+      <div class="insp-section">
+        <label class="field-label" for="paste-title">Title</label>
+        <input id="paste-title" type="text" class="text-input" placeholder="Article headline" />
+      </div>
+      <div class="two-col-tight">
+        <div class="insp-section">
+          <label class="field-label" for="paste-source">Source</label>
+          <select id="paste-source" class="select-input full-width">
+            <option value="sciam">Scientific American</option>
+            <option value="economist">The Economist</option>
+            <option value="atlantic">The Atlantic — World</option>
+            <option value="aldaily">Arts &amp; Letters Daily</option>
+          </select>
+        </div>
+        <div class="insp-section">
+          <label class="field-label" for="paste-url">Article URL (optional)</label>
+          <input id="paste-url" type="url" class="text-input" placeholder="https://..." />
+        </div>
+      </div>
+      <div class="insp-section">
+        <label class="field-label" for="paste-body">Article Text</label>
+        <textarea id="paste-body" rows="7" class="text-input" placeholder="Paste paragraphs here..."></textarea>
+      </div>
+      <button id="btn-submit-paste" class="btn primary full-width">Open in Interactive Reader</button>
+    </div>
+  </div>
+
+  <!-- Modal: Quick Add Word -->
+  <div id="modal-add-word" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-word-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-word-title">Add Vocabulary Word</h3>
+        <button class="icon-btn" data-close-modal="modal-add-word">✕</button>
+      </div>
+      <div class="insp-section">
+        <label class="field-label" for="qa-word">Word</label>
+        <div class="inline-row">
+          <input id="qa-word" type="text" class="text-input" placeholder="e.g. recalcitrant" />
+          <button id="btn-qa-lookup" class="btn secondary" type="button">Lookup</button>
+        </div>
+      </div>
+      <div class="insp-section">
+        <label class="field-label" for="qa-pos">Part of Speech</label>
+        <input id="qa-pos" type="text" class="text-input" placeholder="adjective" />
+      </div>
+      <div class="insp-section">
+        <label class="field-label" for="qa-meaning">Meaning</label>
+        <textarea id="qa-meaning" rows="2" class="text-input" placeholder="Definition..."></textarea>
+      </div>
+      <div class="insp-section">
+        <label class="field-label" for="qa-context">Context Sentence (where you saw it)</label>
+        <textarea id="qa-context" rows="2" class="text-input" placeholder="Paste the sentence from the article..."></textarea>
+      </div>
+      <div class="insp-section">
+        <div class="label-row">
+          <label class="field-label" for="qa-example">Generated Example Sentence</label>
+          <button id="btn-qa-regen" class="link-btn" type="button">↻ Generate</button>
+        </div>
+        <textarea id="qa-example" rows="2" class="text-input" placeholder="Auto-generated GRE example..."></textarea>
+      </div>
+      <button id="btn-qa-save" class="btn primary full-width">Save to Vault</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="./dictionary.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

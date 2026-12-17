@@ -1,0 +1,176 @@
+{
+  "generatedAt": "2026-12-17T00:00:00Z",
+  "mode": "starter_library",
+  "articles": [
+    {
+      "id": "sciam-starter-01",
+      "sourceKey": "sciam",
+      "source": "Scientific American",
+      "title": "Starter Science Passage: The Ephemeral Architecture of Deep-Ocean Hydrothermal Ecosystems",
+      "url": "https://www.scientificamerican.com/",
+      "publishedAt": "2026-12-17T08:00:00Z",
+      "lengthType": "short",
+      "wordCount": 420,
+      "readTimeMin": 3,
+      "accessStatus": "starter_open",
+      "isStarter": true,
+      "summary": "How chemosynthetic microbes corroborate new theories about resilient life around transient seafloor vents.",
+      "paragraphs": [
+        "For decades, marine biologists operated under a heliocentric paradigm: nearly all complex ecosystems, they assumed, depended directly or indirectly on solar radiation. That assumption proved tenuous once submersibles descended to abyssal spreading centers and encountered thriving colonies clustered around superheated mineral chimneys.",
+        "Unlike coral reefs that endure for millennia, individual hydrothermal vents are strikingly ephemeral. Tectonic shifts can seal a fissure overnight, cutting off the hydrogen sulfide plumes that sustain tube worms and vent crabs. Yet surveys consistently corroborate a surprising observation: when a new vent erupts kilometers away, specialized larvae colonize the site with remarkable alacrity.",
+        "Researchers once speculated that deep-sea currents carried larvae randomly across the abyssal plain, a specious explanation given the sheer paucity of vents relative to the vastness of the ocean floor. More recent empirical sampling reveals a subtler mechanism. Intermediate thermal plumes act as buoyant highways, lifting dormant larvae into predictable geostrophic currents that sweep along mid-ocean ridges.",
+        "Understanding this dispersal network helps ameliorate fears that isolated seabed disturbance would have purely local consequences. Because disparate vent fields share genetic lineages across hundreds of kilometers, damage at a single ridge segment could reverberate through distant populations—making cautious stewardship essential before industrial extraction proliferates."
+      ]
+    },
+    {
+      "id": "economist-starter-01",
+      "sourceKey": "economist",
+      "source": "The Economist",
+      "title": "Starter Economics Passage: Productivity Paradoxes in an Era of Ubiquitous Automation",
+      "url": "https://www.economist.com/",
+      "publishedAt": "2026-12-17T07:30:00Z",
+      "lengthType": "short",
+      "wordCount": 430,
+      "readTimeMin": 3,
+      "accessStatus": "starter_open",
+      "isStarter": true,
+      "summary": "Why rapid software adoption often precedes measurable macroeconomic gains—and what historical parallels suggest.",
+      "paragraphs": [
+        "On the surface, modern firms appear awash in computational capability. Algorithmic scheduling, automated triage, and predictive analytics have become ubiquitous across logistics, finance, and retail. Yet aggregate labor productivity statistics remain curiously reticent, refusing to surge at the pace predicted by sanguine technologists.",
+        "Economic historians caution against interpreting this lag as an aberration. During the late nineteenth century, factories that replaced steam engines with electric dynamos initially saw output barely budge. Only after managers redesigned floor plans around decentralized machines did efficiency gains materialize. The dichotomy between invention and reorganization often spans decades.",
+        "In contemporary services, piecemeal adoption can even exacerbate friction. When legacy compliance workflows remain obdurate while front-office tools accelerate, bottlenecks simply migrate downstream. Firms that bolster software budgets without rethinking incentives find that marginal savings are swiftly eroded by coordination overhead.",
+        "A more pragmatic lens treats general-purpose technologies not as turnkey miracles, but as raw infrastructure requiring institutional adaptation. Once complementary skills and governance structures mature, today's seemingly equivocal returns may well precipitate a broader inflection in living standards."
+      ]
+    },
+    {
+      "id": "atlantic-starter-01",
+      "sourceKey": "atlantic",
+      "source": "The Atlantic — World",
+      "title": "Starter World Passage: Maritime Chokepoints and the Fragility of Global Supply Chains",
+      "url": "https://www.theatlantic.com/world/",
+      "publishedAt": "2026-12-17T06:45:00Z",
+      "lengthType": "long",
+      "wordCount": 1160,
+      "readTimeMin": 7,
+      "accessStatus": "starter_open",
+      "isStarter": true,
+      "summary": "A long-form GRE analysis of how narrow sea lanes, shifting alliances, and insurance markets reshape international trade.",
+      "paragraphs": [
+        "Modern commerce relies on an invisible choreography of hulls, cranes, and maritime insurance contracts. For half a century, consumers in inland cities rarely pondered the narrow straits through which grain, semiconductors, and liquefied natural gas pass each morning. That comfortable indifference rested on a geopolitical assumption: that naval hegemony and shared commercial interest would keep critical sea lanes unimpeded.",
+        "Recent disruptions along narrow maritime corridors have exposed how tenuous that assumption really is. When regional instability compels freighters to divert around entire continents, the consequences are neither isolated nor transient. Ten additional days at sea tie up vessels, scramble port berthing schedules, and leave downstream factories confronting a sudden dearth of specialized components.",
+        "Observers often frame these crises as a simple dichotomy between open globalism and defensive retrenchment. Yet shipping executives describe a far more nuanced reality. Companies are rarely eager to abandon efficient routes; rather, they hedge against capricious risk by maintaining parallel inventories and cultivating secondary suppliers. Such redundancy is expensive, and its costs are rarely commensurate with short-term quarterly margins, creating persistent tension between resilience and price competition.",
+        "Historically, maritime chokepoints have always magnified the leverage of local actors relative to distant great powers. From medieval Mediterranean toll gates to nineteenth-century coaling stations, geography has enabled modest coastal forces to impose disproportionate friction on far wealthier empires. What distinguishes the current era is the speed with which financial and logistical signals propagate. A single incident off a rocky headland can trigger immediate spikes in war-risk premiums, prompting risk-averse underwriters to reprice entire shipping lanes within hours.",
+        "Diplomats attempting to mitigate these vulnerabilities face intransigent structural hurdles. Multilateral naval patrols can deter overt blockades, yet they struggle to neutralize low-cost aerial drones or ambiguous interference just outside territorial waters. Moreover, competing regional powers frequently vacillate between cooperating on anti-piracy standards and exploiting commercial leverage during bilateral disputes.",
+        "Some commentators advocate aggressive reshoring as a decisive remedy, arguing that domestic manufacturing alone can insulate nations from distant turmoil. However, that prescription often rests on a specious view of industrial geography. Even factories located deep inside continental borders depend on disparate inputs—rare-earth catalysts, precision optics, specialized polymers—whose extraction and refining remain concentrated in a handful of basins worldwide. Attempting to replicate every tier of production domestically can exacerbate inflation while delivering only ostensible self-sufficiency.",
+        "A more empirical strategy focuses on targeted diversification rather than wholesale autarky. By mapping single-point bottlenecks in critical sectors such as pharmaceuticals and grid transformers, planners can identify where modest strategic stockpiles or alternate rail and sea corridors yield the greatest protective value. In this framework, resilience is measured not by the total elimination of foreign trade, but by the system's capacity to absorb shocks without cascading failure.",
+        "Infrastructure investments on land are also altering the strategic calculus. New intermodal rail links, upgraded port automation, and regional customs harmonization can ameliorate congestion when primary canals face droughts or security slowdowns. Yet physical concrete is only half the equation; equally decisive are legal agreements governing transit rights, dispute arbitration, and emergency cargo prioritization.",
+        "Ultimately, the debate over global trade routes mirrors a broader question about how societies manage interdependence. Absolute insulation is an anachronism in an interconnected biosphere and economy, yet blind faith in uninterrupted efficiency has proven equally perilous. Navigating the decades ahead will demand both diplomatic acumen and institutional humility: recognizing that the arteries of world commerce are neither immutable nor self-maintaining, and must be continuously reinforced through patient, unglamorous cooperation."
+      ]
+    },
+    {
+      "id": "aldaily-starter-01",
+      "sourceKey": "aldaily",
+      "source": "Arts & Letters Daily",
+      "title": "Starter Arts & Letters Passage: The Peril and Promise of Intellectual Anachronism in Historical Criticism",
+      "url": "https://www.aldaily.com/",
+      "publishedAt": "2026-12-17T06:00:00Z",
+      "lengthType": "long",
+      "wordCount": 1150,
+      "readTimeMin": 7,
+      "accessStatus": "starter_open",
+      "isStarter": true,
+      "summary": "An essay on how literary scholars balance contextual fidelity against contemporary moral and philosophical questions.",
+      "paragraphs": [
+        "Every generation of critics approaches the archive with fresh anxieties, and few methodological disputes have proven more durable than the argument over historical empathy versus present judgment. Should an interpreter strive to reconstruct the mental horizon of a seventeenth-century pamphleteer purely on that writer's own terms, or interrogate the text through ethical frameworks articulated centuries later?",
+        "Strict contextualists warn against the pernicious habit of anachronism—projecting modern categories onto thinkers who possessed neither the vocabulary nor the social institutions to entertain them. To scold an ancient Stoic for lacking an industrial theory of labor, they argue, is not erudite critique but a failure of historical imagination. Careful philology, in this view, demands assiduous attention to what an author could plausibly have meant within a specific linguistic community.",
+        "Yet pure historicism carries its own subtle blind spots. When scholars venerate past consensus as an enclosed, self-justifying world, they risk excusing cruelty as mere convention and overlooking contemporary dissenters whose voices were marginalized in surviving manuscripts. History is seldom monolithic; nearly every era contained iconoclasts who challenged prevailing orthodoxy, demonstrating that moral critique was rarely unthinkable even when it remained unpopular.",
+        "Consider how literary canons evolve. Works once celebrated as timeless models of stylistic fastidiousness frequently recede into obscurity, while previously overlooked diaries, letters, and satirical broadsides gain renewed prominence. This shifting reception is not simple caprice. Rather, new readers notice structural tensions within old texts—moments where a narrator's ostensible confidence cracks, revealing unacknowledged contradictions in the society that produced it.",
+        "Philosophers of interpretation often describe this encounter as a dialogue between horizons rather than a one-way interrogation. The reader neither surrenders critical judgment nor imposes contemporary slogans without nuance. Instead, friction between past assumptions and present questions illuminates both sides, exposing which of our own cherished beliefs may themselves be parochial and ephemeral.",
+        "In university seminars and public journals alike, the sharpest essays resist easy polemics. Rather than dismissing earlier writers with garrulous indignation or defending them with uncritical nostalgia, exemplary critics trace how ideas traveled, mutated, and collided with material constraints. They examine why certain metaphors became persuasive to wide audiences while more rigorous counterarguments remained esoteric.",
+        "Such balanced scholarship does not dilute moral clarity; on the contrary, it strengthens analytical precision. Recognizing the complex constraints under which historical actors reasoned—economic scarcity, institutional censorship, incomplete scientific knowledge—prevents reductive caricatures. At the same time, refusing to treat historical context as absolution preserves our capacity to evaluate arguments on their enduring coherence and human cost.",
+        "As digital archives continue to proliferate, readers enjoy unprecedented access to forgotten pamphlets, translations, and marginalia. Yet abundance of text does not automatically cultivate wisdom. Without patient, fastidious reading habits—the willingness to linger over unfamiliar syntax, verify dubious attributions, and distinguish apocryphal anecdotes from corroborated evidence—vast databases merely accelerate superficial skimming.",
+        "The enduring value of the humanities lies precisely in this disciplined slowness. By training readers to hold disparate interpretations in mind without rushing toward premature certainty, literary and historical study nurtures intellectual humility. In an age that rewards instant commentary over sustained reflection, learning how to listen across centuries remains an indispensable civic craft."
+      ]
+    },
+    {
+      "id": "sciam-starter-02",
+      "sourceKey": "sciam",
+      "source": "Scientific American",
+      "title": "Starter Science Passage: Why Urban Tree Canopies Cool Cities Unevenly",
+      "url": "https://www.scientificamerican.com/",
+      "publishedAt": "2026-12-16T09:00:00Z",
+      "lengthType": "short",
+      "wordCount": 395,
+      "readTimeMin": 3,
+      "accessStatus": "starter_open",
+      "isStarter": true,
+      "summary": "Microclimate sensors show that species traits, soil moisture, and street geometry determine how effectively trees mitigate heat.",
+      "paragraphs": [
+        "Municipal climate plans frequently treat tree planting as a uniform remedy for urban heat islands, promising commensurate temperature drops for every newly planted sapling. High-resolution sensor networks installed across dense neighborhoods suggest a far more intricate picture.",
+        "Shade alone accounts for only part of a tree's cooling benefit; evapotranspiration—the release of water vapor through leaf pores—absorbs substantial ambient energy. However, when compacted street soils restrict root growth and starve trees of moisture, drought-stressed foliage closes its stomata, sharply curbing evaporative cooling precisely during peak heat waves.",
+        "Street geometry can either bolster or undermine canopy performance. In narrow masonry canyons with sluggish airflow, overly dense branches occasionally trap warm exhaust near street level at night, producing modest nocturnal warming even while cutting midday glare. Conversely, staggered plantings paired with permeable pavement allow hot air to vent upward.",
+        "Urban foresters increasingly favor empirical microclimate modeling over one-size-fits-all targets. Selecting drought-tolerant native species and expanding underground soil volumes may lack the visual drama of ribbon-cutting ceremonies, yet such unglamorous engineering proves decisive in turning fragile saplings into durable thermal shields."
+      ]
+    },
+    {
+      "id": "economist-starter-02",
+      "sourceKey": "economist",
+      "source": "The Economist",
+      "title": "Starter Economics Passage: The Hidden Fiscal Cost of Deferred Infrastructure Maintenance",
+      "url": "https://www.economist.com/",
+      "publishedAt": "2026-12-16T08:30:00Z",
+      "lengthType": "short",
+      "wordCount": 390,
+      "readTimeMin": 3,
+      "accessStatus": "starter_open",
+      "isStarter": true,
+      "summary": "Why cash-strapped municipalities favor visible new projects while quietly accumulating compounding repair liabilities.",
+      "paragraphs": [
+        "Public budgets rarely reward invisibility. A newly inaugurated transit line invites photographs and electoral gratitude, whereas repaving a crumbling water main mostly prevents disruptions nobody notices until something bursts. This political asymmetry fosters a chronic dearth of preventive maintenance across both wealthy and developing economies.",
+        "From an accounting standpoint, deferring upkeep creates an illusion of thrift. A municipality can trim annual operating outlays with little immediate outcry, leaving successors to confront structural fatigue years later. Yet engineering economics is unforgiving: minor surface fissures left unsealed allow moisture intrusion that accelerates decay exponentially, turning modest upkeep into ruinous capital replacement.",
+        "Economists call this pattern an implicit off-balance-sheet debt. Unlike municipal bonds, deferred maintenance carries no transparent coupon rate, making it easy for planners to vacillate while assets deteriorate. Only when emergency closures disrupt commuters or freight corridors does the true cost become undeniable.",
+        "Reforming capital governance requires changing what gets measured. Independent asset registries that publish annual condition scores—alongside lifecycle cost audits—help mitigate short-term bias by making silent depreciation visible to voters and bondholders alike."
+      ]
+    },
+    {
+      "id": "atlantic-starter-02",
+      "sourceKey": "atlantic",
+      "source": "The Atlantic — World",
+      "title": "Starter World Passage: How Aquifer Depletion Is Redrawing Agricultural Politics",
+      "url": "https://www.theatlantic.com/world/",
+      "publishedAt": "2026-12-15T10:00:00Z",
+      "lengthType": "short",
+      "wordCount": 410,
+      "readTimeMin": 3,
+      "accessStatus": "starter_open",
+      "isStarter": true,
+      "summary": "Across semi-arid river basins, declining groundwater tables are forcing reluctant coalitions between rural growers and cities.",
+      "paragraphs": [
+        "For much of the twentieth century, mechanized borehole drilling appeared to liberate farmers from the capricious rhythm of seasonal rainfall. Deep aquifers functioned as invisible savings accounts, enabling arid regions to cultivate thirsty export crops year after year.",
+        "Satellite gravimetry now confirms what well drillers have long observed firsthand: in several major agricultural basins, extraction far outpaces natural recharge. As water tables sink, pumping requires deeper wells and markedly more electricity, squeezing smaller farms first and exacerbating rural inequality.",
+        "Early regulatory attempts often faltered because groundwater is notoriously difficult to monitor without intrusive metering. Growers rightly feared that unilateral cuts would leave compliant neighbors watching others pump from the same shared lens. Without credible enforcement, collective restraint remained elusive.",
+        "Encouragingly, a handful of basin authorities have broken the deadlock through transparent satellite accounting paired with flexible water-credit trading. By guaranteeing long-term allocations rather than mandating rigid crop choices, such pragmatic compacts align private survival with hydrological limits."
+      ]
+    },
+    {
+      "id": "aldaily-starter-02",
+      "sourceKey": "aldaily",
+      "source": "Arts & Letters Daily",
+      "title": "Starter Arts & Letters Passage: Translation as Creative Betrayal and Renewal",
+      "url": "https://www.aldaily.com/",
+      "publishedAt": "2026-12-15T07:00:00Z",
+      "lengthType": "short",
+      "wordCount": 405,
+      "readTimeMin": 3,
+      "accessStatus": "starter_open",
+      "isStarter": true,
+      "summary": "Why literary translations age faster than originals—and why every generation must translate classic works anew.",
+      "paragraphs": [
+        "An enduring curiosity of world literature is that masterpieces seem perpetually young while their translations quietly grow old. Readers still marvel at the laconic punch of classical poetry in its native tongue, even as nineteenth-century English renderings of those same verses strike contemporary ears as stiff and archaic.",
+        "The reason lies in the asymmetrical nature of linguistic change. An original work anchors a language's history, bending future usage around its idioms. A translation, by contrast, is written in the living vernacular of its translator's own moment, making its stylistic choices uniquely vulnerable to shifting taste.",
+        "Because no single rendering can preserve syntax, acoustic rhythm, cultural allusion, and lexical precision simultaneously, every translator must choose which dimension to sacrifice. A hyper-literal version may honor dictionary sense while proving inimical to the music of the line; a freer adaptation may sing effortlessly while muting historical strangeness.",
+        "Far from rendering translation futile, this inherent imperfection makes it endlessly generative. Each new translation functions as a fresh critical reading, revealing facets of a text that earlier interpreters overlooked and reminding us that meaning lives in perpetual motion between languages."
+      ]
+    }
+  ]
+}

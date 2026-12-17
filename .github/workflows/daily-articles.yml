@@ -1,0 +1,37 @@
+name: Daily Free GRE Article Curation
+
+on:
+  schedule:
+    # Runs daily at 06:00 UTC (100% free on public GitHub repositories)
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-articles:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Curate free daily articles
+        run: python3 scripts/fetch_articles.py
+
+      - name: Commit updated article catalog
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/articles.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update daily free GRE articles"
+            git push
+          else
+            echo "No new articles to commit."
+          fi

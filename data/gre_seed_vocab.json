@@ -1,0 +1,601 @@
+{
+  "aberration": {
+    "word": "aberration",
+    "phonetic": "/ˌæb.əˈreɪ.ʃən/",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definition": "A departure from what is normal, usual, or expected, typically an unwelcome one.",
+        "synonyms": ["anomaly", "deviation", "divergence", "irregularity"]
+      }
+    ]
+  },
+  "acumen": {
+    "word": "acumen",
+    "phonetic": "/ˈæk.jʊ.mən/",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definition": "The ability to make good judgments and quick decisions, typically in a particular domain.",
+        "synonyms": ["astuteness", "shrewdness", "perspicacity", "insight"]
+      }
+    ]
+  },
+  "alacrity": {
+    "word": "alacrity",
+    "phonetic": "/əˈlæk.rɪ.ti/",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definition": "Brisk and cheerful readiness to do something.",
+        "synonyms": ["eagerness", "willingness", "readiness", "enthusiasm"]
+      }
+    ]
+  },
+  "ameliorate": {
+    "word": "ameliorate",
+    "phonetic": "/əˈmiːl.jə.reɪt/",
+    "meanings": [
+      {
+        "partOfSpeech": "verb",
+        "definition": "To make something bad or unsatisfactory better or more tolerable.",
+        "synonyms": ["improve", "mitigate", "alleviate", "enhance"]
+      }
+    ]
+  },
+  "anachronism": {
+    "word": "anachronism",
+    "phonetic": "/əˈnæk.rə.nɪ.zəm/",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definition": "A thing belonging or appropriate to a period other than that in which it exists, especially something conspicuously old-fashioned.",
+        "synonyms": ["relic", "throwback", "outdatedness"]
+      }
+    ]
+  },
+  "antipathy": {
+    "word": "antipathy",
+    "phonetic": "/ænˈtɪp.ə.θi/",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definition": "A deep-seated feeling of dislike or aversion.",
+        "synonyms": ["hostility", "aversion", "animosity", "antagonism"]
+      }
+    ]
+  },
+  "apocryphal": {
+    "word": "apocryphal",
+    "phonetic": "/əˈpɒk.rɪ.fəl/",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definition": "Of doubtful authenticity, although widely circulated as being true.",
+        "synonyms": ["unverified", "fictitious", "fabricated", "dubious"]
+      }
+    ]
+  },
+  "assiduous": {
+    "word": "assiduous",
+    "phonetic": "/əˈsɪdʒ.u.əs/",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definition": "Showing great care, attention, and perseverance.",
+        "synonyms": ["diligent", "meticulous", "industrious", "thorough"]
+      }
+    ]
+  },
+  "bolster": {
+    "word": "bolster",
+    "phonetic": "/ˈboʊl.stər/",
+    "meanings": [
+      {
+        "partOfSpeech": "verb",
+        "definition": "To support, strengthen, or prop up an argument, system, or effort.",
+        "synonyms": ["reinforce", "fortify", "buttress", "support"]
+      }
+    ]
+  },
+  "capricious": {
+    "word": "capricious",
+    "phonetic": "/kəˈprɪʃ.əs/",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definition": "Given to sudden and unaccountable changes of mood or behavior; unpredictable.",
+        "synonyms": ["fickle", "erratic", "mercurial", "unpredictable"]
+      }
+    ]
+  },
+  "chicanery": {
+    "word": "chicanery",
+    "phonetic": "/ʃɪˈkeɪ.nər.i/",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definition": "The use of trickery or deception to achieve a political, financial, or legal purpose.",
+        "synonyms": ["deception", "subterfuge", "duplicity", "trickery"]
+      }
+    ]
+  },
+  "cogent": {
+    "word": "cogent",
+    "phonetic": "/ˈkoʊ.dʒənt/",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definition": "Clear, logical, and convincing in argument or presentation.",
+        "synonyms": ["persuasive", "compelling", "incisive", "coherent"]
+      }
+    ]
+  },
+  "commensurate": {
+    "word": "commensurate",
+    "phonetic": "/kəˈmen.ʃər.ət/",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definition": "Corresponding in size, degree, or extent; proportionate.",
+        "synonyms": ["proportionate", "equivalent", "comparable", "corresponding"]
+      }
+    ]
+  },
+  "corroborate": {
+    "word": "corroborate",
+    "phonetic": "/kəˈrɒb.ə.reɪt/",
+    "meanings": [
+      {
+        "partOfSpeech": "verb",
+        "definition": "To confirm or give support to a statement, theory, or finding.",
+        "synonyms": ["substantiate", "confirm", "verify", "validate"]
+      }
+    ]
+  },
+  "dearth": {
+    "word": "dearth",
+    "phonetic": "/dɜːrθ/",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definition": "A scarcity or lack of something.",
+        "synonyms": ["scarcity", "shortage", "paucity", "deficiency"]
+      }
+    ]
+  },
+  "deleterious": {
+    "word": "deleterious",
+    "phonetic": "/ˌdel.ɪˈtɪər.i.əs/",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definition": "Causing harm or damage, often subtly or over time.",
+        "synonyms": ["harmful", "detrimental", "damaging", "injurious"]
+      }
+    ]
+  },
+  "dichotomy": {
+    "word": "dichotomy",
+    "phonetic": "/daɪˈkɒt.ə.mi/",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definition": "A division or contrast between two things that are represented as being opposed or entirely different.",
+        "synonyms": ["contrast", "division", "polarity", "split"]
+      }
+    ]
+  },
+  "disparate": {
+    "word": "disparate",
+    "phonetic": "/ˈdɪs.pər.ət/",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definition": "Essentially different in kind; not allowing comparison.",
+        "synonyms": ["contrasting", "divergent", "dissimilar", "varied"]
+      }
+    ]
+  },
+  "ebullient": {
+    "word": "ebullient",
+    "phonetic": "/ɪˈbʌl.jənt/",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definition": "Cheerful and full of energy or enthusiasm.",
+        "synonyms": ["exuberant", "buoyant", "vivacious", "energetic"]
+      }
+    ]
+  },
+  "empirical": {
+    "word": "empirical",
+    "phonetic": "/ɪmˈpɪr.ɪ.kəl/",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definition": "Based on, concerned with, or verifiable by observation or experience rather than theory or pure logic.",
+        "synonyms": ["observational", "experimental", "factual", "pragmatic"]
+      }
+    ]
+  },
+  "ephemeral": {
+    "word": "ephemeral",
+    "phonetic": "/ɪˈfem.ər.əl/",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definition": "Lasting for a very short time.",
+        "synonyms": ["transitory", "fleeting", "transient", "brief"]
+      }
+    ]
+  },
+  "equivocal": {
+    "word": "equivocal",
+    "phonetic": "/ɪˈkwɪv.ə.kəl/",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definition": "Open to more than one interpretation; deliberately ambiguous or uncertain.",
+        "synonyms": ["ambiguous", "vague", "evasive", "inconclusive"]
+      }
+    ]
+  },
+  "erudite": {
+    "word": "erudite",
+    "phonetic": "/ˈer.jʊ.daɪt/",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definition": "Having or showing great scholarly knowledge or learning.",
+        "synonyms": ["scholarly", "learned", "knowledgeable", "academic"]
+      }
+    ]
+  },
+  "esoteric": {
+    "word": "esoteric",
+    "phonetic": "/ˌes.əˈter.ɪk/",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definition": "Intended for or likely to be understood by only a small number of people with specialized knowledge.",
+        "synonyms": ["arcane", "obscure", "abstruse", "recondite"]
+      }
+    ]
+  },
+  "exacerbate": {
+    "word": "exacerbate",
+    "phonetic": "/ɪɡˈzæs.ər.beɪt/",
+    "meanings": [
+      {
+        "partOfSpeech": "verb",
+        "definition": "To make a problem, bad situation, or negative feeling worse.",
+        "synonyms": ["worsen", "aggravate", "intensify", "compound"]
+      }
+    ]
+  },
+  "fastidious": {
+    "word": "fastidious",
+    "phonetic": "/fæˈstɪd.i.əs/",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definition": "Very attentive to and concerned about accuracy and detail; hard to please.",
+        "synonyms": ["meticulous", "scrupulous", "exacting", "particular"]
+      }
+    ]
+  },
+  "garrulous": {
+    "word": "garrulous",
+    "phonetic": "/ˈɡær.ə.ləs/",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definition": "Excessively talkative, especially on trivial matters.",
+        "synonyms": ["loquacious", "verbose", "chatty", "voluble"]
+      }
+    ]
+  },
+  "hegemony": {
+    "word": "hegemony",
+    "phonetic": "/hɪˈɡem.ə.ni/",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definition": "Leadership or dominance, especially by one country or social group over others.",
+        "synonyms": ["dominance", "supremacy", "authority", "ascendancy"]
+      }
+    ]
+  },
+  "iconoclast": {
+    "word": "iconoclast",
+    "phonetic": "/aɪˈkɒn.ə.klæst/",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definition": "A person who attacks or criticizes cherished beliefs or institutions.",
+        "synonyms": ["rebel", "skeptic", "dissenter", "heretic"]
+      }
+    ]
+  },
+  "immutable": {
+    "word": "immutable",
+    "phonetic": "/ɪˈmjuː.tə.bəl/",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definition": "Unchanging over time or unable to be changed.",
+        "synonyms": ["unchangeable", "permanent", "fixed", "invariable"]
+      }
+    ]
+  },
+  "inchoate": {
+    "word": "inchoate",
+    "phonetic": "/ɪnˈkoʊ.ət/",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definition": "Just begun and so not fully formed or developed; rudimentary.",
+        "synonyms": ["nascent", "rudimentary", "embryonic", "undeveloped"]
+      }
+    ]
+  },
+  "inimical": {
+    "word": "inimical",
+    "phonetic": "/ɪˈnɪm.ɪ.kəl/",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definition": "Tending to obstruct or harm; unfriendly or hostile.",
+        "synonyms": ["hostile", "adverse", "antagonistic", "detrimental"]
+      }
+    ]
+  },
+  "intransigent": {
+    "word": "intransigent",
+    "phonetic": "/ɪnˈtræn.zɪ.dʒənt/",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definition": "Unwilling or refusing to change one's views or to agree about something.",
+        "synonyms": ["uncompromising", "inflexible", "obdurate", "stubborn"]
+      }
+    ]
+  },
+  "laconic": {
+    "word": "laconic",
+    "phonetic": "/ləˈkɒn.ɪk/",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definition": "Using very few words; concise to the point of seeming curt or mysterious.",
+        "synonyms": ["terse", "concise", "succinct", "pithy"]
+      }
+    ]
+  },
+  "mitigate": {
+    "word": "mitigate",
+    "phonetic": "/ˈmɪt.ɪ.ɡeɪt/",
+    "meanings": [
+      {
+        "partOfSpeech": "verb",
+        "definition": "To make something less severe, harmful, or painful.",
+        "synonyms": ["alleviate", "reduce", "lessen", "moderate"]
+      }
+    ]
+  },
+  "nuance": {
+    "word": "nuance",
+    "phonetic": "/ˈnjuː.ɑːns/",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definition": "A subtle difference in or shade of meaning, expression, or sound.",
+        "synonyms": ["subtlety", "distinction", "gradation", "shade"]
+      }
+    ]
+  },
+  "obdurate": {
+    "word": "obdurate",
+    "phonetic": "/ˈɒb.djʊr.ət/",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definition": "Stubbornly refusing to change one's opinion or course of action.",
+        "synonyms": ["stubborn", "obstinate", "inflexible", "unyielding"]
+      }
+    ]
+  },
+  "ostensible": {
+    "word": "ostensible",
+    "phonetic": "/ɒˈsten.sə.bəl/",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definition": "Stated or appearing to be true, but not necessarily so.",
+        "synonyms": ["apparent", "seeming", "purported", "supposed"]
+      }
+    ]
+  },
+  "paradigm": {
+    "word": "paradigm",
+    "phonetic": "/ˈpær.ə.daɪm/",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definition": "A typical example, pattern, or underlying framework of something.",
+        "synonyms": ["model", "framework", "archetype", "standard"]
+      }
+    ]
+  },
+  "paradox": {
+    "word": "paradox",
+    "phonetic": "/ˈpær.ə.dɒks/",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definition": "A seemingly absurd or self-contradictory statement or proposition that when investigated may prove to be well founded or true.",
+        "synonyms": ["contradiction", "enigma", "irony", "anomaly"]
+      }
+    ]
+  },
+  "paucity": {
+    "word": "paucity",
+    "phonetic": "/ˈpɔː.sɪ.ti/",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definition": "The presence of something only in small or insufficient quantities or amounts.",
+        "synonyms": ["scarcity", "dearth", "shortage", "lack"]
+      }
+    ]
+  },
+  "pernicious": {
+    "word": "pernicious",
+    "phonetic": "/pərˈnɪʃ.əs/",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definition": "Having a harmful effect, especially in a gradual or subtle way.",
+        "synonyms": ["harmful", "destructive", "insidious", "deleterious"]
+      }
+    ]
+  },
+  "pragmatic": {
+    "word": "pragmatic",
+    "phonetic": "/præɡˈmæt.ɪk/",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definition": "Dealing with things sensibly and realistically in a way based on practical rather than theoretical considerations.",
+        "synonyms": ["practical", "realistic", "sensible", "utilitarian"]
+      }
+    ]
+  },
+  "precipitate": {
+    "word": "precipitate",
+    "phonetic": "/prɪˈsɪp.ɪ.teɪt/",
+    "meanings": [
+      {
+        "partOfSpeech": "verb",
+        "definition": "To cause an event or situation, typically one that is bad or undesirable, to happen suddenly, unexpectedly, or prematurely.",
+        "synonyms": ["trigger", "provoke", "hasten", "accelerate"]
+      },
+      {
+        "partOfSpeech": "adjective",
+        "definition": "Done, made, or acting suddenly or without careful consideration.",
+        "synonyms": ["rash", "hasty", "impetuous", "reckless"]
+      }
+    ]
+  },
+  "proliferate": {
+    "word": "proliferate",
+    "phonetic": "/prəˈlɪf.ə.reɪt/",
+    "meanings": [
+      {
+        "partOfSpeech": "verb",
+        "definition": "To increase rapidly in numbers; multiply.",
+        "synonyms": ["multiply", "expand", "mushroom", "burgeon"]
+      }
+    ]
+  },
+  "recalcitrant": {
+    "word": "recalcitrant",
+    "phonetic": "/rɪˈkæl.sɪ.trənt/",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definition": "Having an obstinately uncooperative attitude toward authority or discipline.",
+        "synonyms": ["defiant", "unruly", "intractable", "uncooperative"]
+      }
+    ]
+  },
+  "reticent": {
+    "word": "reticent",
+    "phonetic": "/ˈret.ɪ.sənt/",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definition": "Not revealing one's thoughts or feelings readily; reserved.",
+        "synonyms": ["reserved", "taciturn", "guarded", "quiet"]
+      }
+    ]
+  },
+  "sanguine": {
+    "word": "sanguine",
+    "phonetic": "/ˈsæŋ.ɡwɪn/",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definition": "Optimistic or positive, especially in an apparently bad or difficult situation.",
+        "synonyms": ["optimistic", "hopeful", "confident", "buoyant"]
+      }
+    ]
+  },
+  "specious": {
+    "word": "specious",
+    "phonetic": "/ˈspiː.ʃəs/",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definition": "Superficially plausible, but actually wrong or misleading.",
+        "synonyms": ["misleading", "deceptive", "fallacious", "plausible"]
+      }
+    ]
+  },
+  "tenuous": {
+    "word": "tenuous",
+    "phonetic": "/ˈten.ju.əs/",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definition": "Very weak, slight, or lacking a sound basis.",
+        "synonyms": ["flimsy", "fragile", "inconstant", "shaky"]
+      }
+    ]
+  },
+  "ubiquitous": {
+    "word": "ubiquitous",
+    "phonetic": "/juːˈbɪk.wɪ.təs/",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definition": "Present, appearing, or found everywhere.",
+        "synonyms": ["omnipresent", "pervasive", "universal", "everywhere"]
+      }
+    ]
+  },
+  "vacillate": {
+    "word": "vacillate",
+    "phonetic": "/ˈvæs.ɪ.leɪt/",
+    "meanings": [
+      {
+        "partOfSpeech": "verb",
+        "definition": "To alternate or waver between different opinions or actions; be indecisive.",
+        "synonyms": ["waver", "hesitate", "fluctuate", "oscillate"]
+      }
+    ]
+  },
+  "venerate": {
+    "word": "venerate",
+    "phonetic": "/ˈven.ə.reɪt/",
+    "meanings": [
+      {
+        "partOfSpeech": "verb",
+        "definition": "To regard with great respect; revere.",
+        "synonyms": ["revere", "respect", "admire", "esteem"]
+      }
+    ]
+  },
+  "zealous": {
+    "word": "zealous",
+    "phonetic": "/ˈzel.əs/",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definition": "Having or showing zeal; fervently devoted or enthusiastic.",
+        "synonyms": ["fervent", "ardent", "passionate", "devoted"]
+      }
+    ]
+  }
+}
