@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 1320" width="1320" height="1320">
   <defs>
     <style>
       .title { font-family: Georgia, "Times New Roman", serif; font-size: 30px; font-weight: 700; fill: #172A45; }
@@ -6,8 +6,10 @@
       .band-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 1.1px; fill: #526075; }
       .box-title { font-family: Georgia, "Times New Roman", serif; font-size: 17px; font-weight: 700; fill: #172A45; }
       .box-title-light { font-family: Georgia, "Times New Roman", serif; font-size: 17px; font-weight: 700; fill: #FAF8F4; }
+      .stack-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; font-weight: 700; fill: #172A45; }
       .box-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; fill: #3E4C5E; }
       .box-text-light { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; fill: #E2E8F0; }
+      .stack-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12.5px; fill: #3E4C5E; }
       .pill-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11.5px; font-weight: 700; fill: #172A45; }
       .pill-green { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11.5px; font-weight: 700; fill: #256D4B; }
       .pill-red { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11.5px; font-weight: 700; fill: #B83A2D; }
@@ -22,161 +24,197 @@
   </defs>
 
   <!-- Canvas Background -->
-  <rect width="1200" height="1200" fill="#FAF8F4" />
+  <rect width="1320" height="1320" fill="#FAF8F4" />
 
   <!-- Header -->
-  <rect x="36" y="30" width="48" height="48" rx="12" fill="#172A45" />
-  <text x="60" y="64" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#FAF8F4">L</text>
-  <text x="100" y="51" class="title">LexisDaily — High-Level Architecture</text>
-  <text x="100" y="74" class="subtitle">Zero-subscription GRE reading streak, paywall-filtered curation, contextual vocabulary, and voice spaced repetition</text>
+  <rect x="40" y="28" width="48" height="48" rx="12" fill="#172A45" />
+  <text x="64" y="62" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#FAF8F4">L</text>
+  <text x="104" y="49" class="title">LexisDaily — High-Level Architecture &amp; Tech Stack</text>
+  <text x="104" y="72" class="subtitle">Zero-subscription GRE reading streak, paywall-filtered curation, contextual vocabulary, and voice spaced repetition</text>
 
   <!-- ==================== BAND 1: DAILY CURATION PIPELINE ==================== -->
-  <rect x="36" y="106" width="1128" height="260" rx="16" fill="#F3EFE7" stroke="#E3DDD2" stroke-width="1.5" />
-  <text x="58" y="134" class="band-label">1. AUTOMATED DAILY CURATION PIPELINE (GITHUB ACTIONS · CRON 06:00 UTC)</text>
+  <rect x="40" y="100" width="1240" height="248" rx="16" fill="#F3EFE7" stroke="#E3DDD2" stroke-width="1.5" />
+  <text x="62" y="128" class="band-label">1. AUTOMATED DAILY CURATION PIPELINE (GITHUB ACTIONS · PYTHON 3.12 · CRON 06:00 UTC)</text>
 
   <!-- Box 1.1: 4 Publication Sources -->
-  <rect x="58" y="154" width="286" height="186" rx="12" fill="#FFFFFF" stroke="#D8D0C3" stroke-width="1.5" />
-  <text x="76" y="182" class="box-title">4 Publication Sources</text>
-  <text x="76" y="212" class="box-text">• Scientific American (RSS)</text>
-  <text x="76" y="238" class="box-text">• The Economist (Latest RSS)</text>
-  <text x="76" y="264" class="box-text">• The Atlantic — World (RSS)</text>
-  <text x="76" y="290" class="box-text">• Arts &amp; Letters Daily (Feed/HTML)</text>
-  <rect x="76" y="304" width="196" height="24" rx="12" fill="#E8F5EE" />
-  <text x="88" y="320" class="pill-green">Free &amp; Non-Subscription Filter</text>
+  <rect x="62" y="146" width="320" height="180" rx="12" fill="#FFFFFF" stroke="#D8D0C3" stroke-width="1.5" />
+  <text x="82" y="174" class="box-title">4 Publication Sources</text>
+  <text x="82" y="202" class="box-text">• Scientific American (RSS)</text>
+  <text x="82" y="226" class="box-text">• The Economist (Latest RSS)</text>
+  <text x="82" y="250" class="box-text">• The Atlantic — World (RSS)</text>
+  <text x="82" y="274" class="box-text">• Arts &amp; Letters Daily (Feed / HTML)</text>
+  <rect x="82" y="290" width="196" height="24" rx="12" fill="#E8F5EE" />
+  <text x="94" y="306" class="pill-green">Free &amp; Non-Subscription Filter</text>
 
   <!-- Arrow 1.1 -> 1.2 -->
-  <line x1="344" y1="247" x2="394" y2="247" stroke="#526075" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="382" y1="236" x2="438" y2="236" stroke="#526075" stroke-width="2" marker-end="url(#arrow)" />
 
   <!-- Box 1.2: Python Curator -->
-  <rect x="400" y="154" width="372" height="186" rx="12" fill="#172A45" />
-  <text x="420" y="182" class="box-title-light">Daily Curator (fetch_articles.py)</text>
-  <text x="420" y="212" class="box-text-light">• Parses RSS / Atom feeds &amp; HTML body</text>
-  <text x="420" y="238" class="box-text-light">• Checks JSON-LD isAccessibleForFree</text>
-  <text x="420" y="264" class="box-text-light">• Filters out paywalled domains &amp; gates</text>
-  <text x="420" y="290" class="box-text-light">• Classifies Short (&lt;1,100w) vs. Long (≥1,100w)</text>
-  <text x="420" y="316" class="box-text-light">• Deduplicates rolling unread archive</text>
+  <rect x="444" y="146" width="406" height="180" rx="12" fill="#172A45" />
+  <text x="464" y="174" class="box-title-light">Daily Curator (scripts/fetch_articles.py)</text>
+  <text x="464" y="202" class="box-text-light">• Python stdlib (urllib, ElementTree, html.parser)</text>
+  <text x="464" y="226" class="box-text-light">• Checks JSON-LD isAccessibleForFree</text>
+  <text x="464" y="250" class="box-text-light">• Filters out paywalled domains &amp; gates</text>
+  <text x="464" y="274" class="box-text-light">• Classifies Short (&lt;1,100w) vs. Long (≥1,100w)</text>
+  <text x="464" y="298" class="box-text-light">• Deduplicates rolling unread archive</text>
 
   <!-- Arrow 1.2 -> 1.3 -->
-  <line x1="772" y1="247" x2="824" y2="247" stroke="#526075" stroke-width="2" marker-end="url(#arrow)" />
-  <text x="798" y="235" text-anchor="middle" class="arrow-label">commits</text>
+  <line x1="850" y1="236" x2="906" y2="236" stroke="#526075" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="878" y="224" text-anchor="middle" class="arrow-label">commits</text>
 
   <!-- Box 1.3: Static Data Files -->
-  <rect x="830" y="154" width="312" height="186" rx="12" fill="#FFFFFF" stroke="#D8D0C3" stroke-width="1.5" />
-  <text x="850" y="182" class="box-title">Static Catalog (Repo)</text>
-  <rect x="850" y="200" width="272" height="52" rx="8" fill="#E8F5EE" />
-  <text x="864" y="221" class="pill-green">data/articles.json</text>
-  <text x="864" y="240" class="box-text">Verified free daily + starter passages</text>
-  <rect x="850" y="266" width="272" height="52" rx="8" fill="#F3EFE7" />
-  <text x="864" y="287" class="pill-text">data/gre_seed_vocab.json</text>
-  <text x="864" y="306" class="box-text">Offline GRE vocabulary fallback</text>
+  <rect x="912" y="146" width="346" height="180" rx="12" fill="#FFFFFF" stroke="#D8D0C3" stroke-width="1.5" />
+  <text x="932" y="174" class="box-title">Static Catalog (Repo)</text>
+  <rect x="932" y="192" width="306" height="52" rx="8" fill="#E8F5EE" />
+  <text x="946" y="213" class="pill-green">data/articles.json</text>
+  <text x="946" y="232" class="box-text">Verified free daily + starter passages</text>
+  <rect x="932" y="256" width="306" height="52" rx="8" fill="#F3EFE7" />
+  <text x="946" y="277" class="pill-text">data/gre_seed_vocab.json</text>
+  <text x="946" y="296" class="box-text">Offline GRE vocabulary fallback</text>
 
-  <!-- Connector Band 1 -> Band 2 (routed cleanly in gap y=366..418) -->
-  <line x1="986" y1="340" x2="986" y2="388" stroke="#526075" stroke-width="2" />
-  <line x1="986" y1="388" x2="226" y2="388" stroke="#526075" stroke-width="2" />
-  <line x1="226" y1="388" x2="226" y2="414" stroke="#526075" stroke-width="2" marker-end="url(#arrow)" />
-  <rect x="520" y="376" width="160" height="22" rx="11" fill="#FAF8F4" stroke="#D8D0C3" stroke-width="1" />
-  <text x="600" y="391" text-anchor="middle" class="arrow-label">Served via GitHub Pages</text>
+  <!-- Connector Band 1 -> Band 2 (routed cleanly in gap y=348..400) -->
+  <line x1="1085" y1="326" x2="1085" y2="374" stroke="#526075" stroke-width="2" />
+  <line x1="1085" y1="374" x2="246" y2="374" stroke="#526075" stroke-width="2" />
+  <line x1="246" y1="374" x2="246" y2="398" stroke="#526075" stroke-width="2" marker-end="url(#arrow)" />
+  <rect x="570" y="362" width="180" height="22" rx="11" fill="#FAF8F4" stroke="#D8D0C3" stroke-width="1" />
+  <text x="660" y="377" text-anchor="middle" class="arrow-label">Served via GitHub Pages</text>
 
   <!-- ==================== BAND 2: CLIENT WEB APP ==================== -->
-  <rect x="36" y="420" width="1128" height="330" rx="16" fill="#FFFFFF" stroke="#D8D0C3" stroke-width="1.5" />
-  <text x="58" y="448" class="band-label">2. CLIENT WEB APP (STATIC HTML/CSS/JS · DESKTOP &amp; MOBILE PWA · ZERO BACKEND)</text>
+  <rect x="40" y="404" width="1240" height="316" rx="16" fill="#FFFFFF" stroke="#D8D0C3" stroke-width="1.5" />
+  <text x="62" y="432" class="band-label">2. CLIENT WEB APP (VANILLA HTML5 / CSS3 / ES6+ JS · DESKTOP &amp; MOBILE PWA · ZERO BUILD STEP)</text>
 
   <!-- Box 2.1: Today's Picks & Streak Engine -->
-  <rect x="58" y="468" width="332" height="258" rx="12" fill="#FAF8F4" stroke="#D8D0C3" stroke-width="1.5" />
-  <text x="76" y="496" class="box-title">Today's Picks &amp; Streak</text>
-  <rect x="76" y="508" width="218" height="24" rx="12" fill="#FCECE9" />
-  <text x="88" y="524" class="pill-red">2 Short (0.5x) or 1 Long (1.0x) / day</text>
-  <text x="76" y="556" class="box-text">• Latest unread free article per source</text>
-  <text x="76" y="580" class="box-text">• Read &amp; skipped IDs never repeat</text>
-  <text x="76" y="604" class="box-text">• Live browser RSS refresh button</text>
-  <text x="76" y="628" class="box-text">• Paste Article importer for external links</text>
-  <text x="76" y="652" class="box-text">• Streak counter + 28-day heatmap</text>
-  <text x="76" y="688" class="box-text" fill="#526075">Mobile: Bottom Nav + 1-col Cards</text>
+  <rect x="62" y="450" width="368" height="248" rx="12" fill="#FAF8F4" stroke="#D8D0C3" stroke-width="1.5" />
+  <text x="82" y="478" class="box-title">Today's Picks &amp; Streak</text>
+  <rect x="82" y="490" width="218" height="24" rx="12" fill="#FCECE9" />
+  <text x="94" y="506" class="pill-red">2 Short (0.5x) or 1 Long (1.0x) / day</text>
+  <text x="82" y="538" class="box-text">• Latest unread free article per source</text>
+  <text x="82" y="562" class="box-text">• Read &amp; skipped IDs never repeat</text>
+  <text x="82" y="586" class="box-text">• Live RSS refresh (rss2json CORS bridge)</text>
+  <text x="82" y="610" class="box-text">• Paste Article importer for external links</text>
+  <text x="82" y="634" class="box-text">• Streak counter + 28-day heatmap</text>
+  <text x="82" y="672" class="box-text" fill="#526075">Mobile: Bottom Nav + 1-col Cards</text>
 
   <!-- Arrow 2.1 -> 2.2 -->
-  <line x1="390" y1="597" x2="432" y2="597" stroke="#B83A2D" stroke-width="2" marker-end="url(#arrow-red)" />
-  <text x="411" y="585" text-anchor="middle" class="arrow-label">open</text>
+  <line x1="430" y1="574" x2="474" y2="574" stroke="#B83A2D" stroke-width="2" marker-end="url(#arrow-red)" />
+  <text x="452" y="562" text-anchor="middle" class="arrow-label">open</text>
 
   <!-- Box 2.2: Interactive GRE Reader -->
-  <rect x="438" y="468" width="332" height="258" rx="12" fill="#FAF8F4" stroke="#D8D0C3" stroke-width="1.5" />
-  <text x="456" y="496" class="box-title">Interactive GRE Reader</text>
-  <rect x="456" y="508" width="224" height="24" rx="12" fill="#E7F0FA" />
-  <text x="468" y="524" class="pill-text">Paper / Sepia / Night · A- / A+ · TTS</text>
-  <text x="456" y="556" class="box-text">• Every word rendered as tappable token</text>
-  <text x="456" y="580" class="box-text">• Underlines words already in Vocab Vault</text>
-  <text x="456" y="604" class="box-text">• Extracts exact sentence context on tap</text>
-  <text x="456" y="628" class="box-text">• Passage Listen mode (speechSynthesis)</text>
-  <text x="456" y="652" class="box-text">• Mark Read credits daily streak goal</text>
-  <text x="456" y="688" class="box-text" fill="#526075">Mobile: Slide-up Bottom Sheet Lookup</text>
+  <rect x="480" y="450" width="368" height="248" rx="12" fill="#FAF8F4" stroke="#D8D0C3" stroke-width="1.5" />
+  <text x="500" y="478" class="box-title">Interactive GRE Reader</text>
+  <rect x="500" y="490" width="224" height="24" rx="12" fill="#E7F0FA" />
+  <text x="512" y="506" class="pill-text">Paper / Sepia / Night · A- / A+ · TTS</text>
+  <text x="500" y="538" class="box-text">• Every word rendered as tappable token</text>
+  <text x="500" y="562" class="box-text">• Underlines words already in Vocab Vault</text>
+  <text x="500" y="586" class="box-text">• Extracts exact sentence context on tap</text>
+  <text x="500" y="610" class="box-text">• Passage Listen mode (speechSynthesis)</text>
+  <text x="500" y="634" class="box-text">• Mark Read credits daily streak goal</text>
+  <text x="500" y="672" class="box-text" fill="#526075">Mobile: Slide-up Bottom Sheet Lookup</text>
 
   <!-- Arrow 2.2 -> 2.3 -->
-  <line x1="770" y1="597" x2="812" y2="597" stroke="#B83A2D" stroke-width="2" marker-end="url(#arrow-red)" />
-  <text x="791" y="585" text-anchor="middle" class="arrow-label">tap</text>
+  <line x1="848" y1="574" x2="892" y2="574" stroke="#B83A2D" stroke-width="2" marker-end="url(#arrow-red)" />
+  <text x="870" y="562" text-anchor="middle" class="arrow-label">tap</text>
 
   <!-- Box 2.3: Dictionary & Context Engine -->
-  <rect x="818" y="468" width="324" height="258" rx="12" fill="#FAF8F4" stroke="#D8D0C3" stroke-width="1.5" />
-  <text x="836" y="496" class="box-title">Dictionary &amp; Context Engine</text>
-  <rect x="836" y="508" width="226" height="24" rx="12" fill="#E8F5EE" />
-  <text x="848" y="524" class="pill-green">dictionary.js · Free Public APIs</text>
-  <text x="836" y="556" class="box-text">1. Free Dictionary API (IPA &amp; senses)</text>
-  <text x="836" y="580" class="box-text">2. Morphological stem/lemma fallback</text>
-  <text x="836" y="604" class="box-text">3. Offline GRE Lexicon + Datamuse</text>
-  <text x="836" y="628" class="box-text">4. Auto-selects POS sense from context</text>
-  <text x="836" y="652" class="box-text">5. Generates fresh GRE example sentence</text>
-  <text x="836" y="688" class="box-text" fill="#526075">+ Optional Gemini key for AI nuance</text>
+  <rect x="898" y="450" width="360" height="248" rx="12" fill="#FAF8F4" stroke="#D8D0C3" stroke-width="1.5" />
+  <text x="918" y="478" class="box-title">Dictionary &amp; Context Engine</text>
+  <rect x="918" y="490" width="226" height="24" rx="12" fill="#E8F5EE" />
+  <text x="930" y="506" class="pill-green">dictionary.js · Free Public APIs</text>
+  <text x="918" y="538" class="box-text">1. Free Dictionary API (IPA &amp; senses)</text>
+  <text x="918" y="562" class="box-text">2. Morphological stem / lemma fallback</text>
+  <text x="918" y="586" class="box-text">3. Offline GRE Lexicon + Datamuse API</text>
+  <text x="918" y="610" class="box-text">4. Auto-selects POS sense from context</text>
+  <text x="918" y="634" class="box-text">5. Generates fresh GRE example sentence</text>
+  <text x="918" y="672" class="box-text" fill="#526075">+ Optional Gemini 2.5 Flash API key</text>
 
-  <!-- Connector Band 2 -> Band 3 (routed cleanly in gap y=750..806) -->
-  <line x1="980" y1="726" x2="980" y2="778" stroke="#B83A2D" stroke-width="2" />
-  <line x1="980" y1="778" x2="226" y2="778" stroke="#B83A2D" stroke-width="2" />
-  <line x1="226" y1="778" x2="226" y2="804" stroke="#B83A2D" stroke-width="2" marker-end="url(#arrow-red)" />
-  <rect x="505" y="766" width="190" height="22" rx="11" fill="#FAF8F4" stroke="#F3B7B1" stroke-width="1" />
-  <text x="600" y="781" text-anchor="middle" class="pill-red">Save Word + Context + Example</text>
+  <!-- Connector Band 2 -> Band 3 (routed cleanly in gap y=720..774) -->
+  <line x1="1078" y1="698" x2="1078" y2="746" stroke="#B83A2D" stroke-width="2" />
+  <line x1="1078" y1="746" x2="246" y2="746" stroke="#B83A2D" stroke-width="2" />
+  <line x1="246" y1="746" x2="246" y2="770" stroke="#B83A2D" stroke-width="2" marker-end="url(#arrow-red)" />
+  <rect x="565" y="734" width="190" height="22" rx="11" fill="#FAF8F4" stroke="#F3B7B1" stroke-width="1" />
+  <text x="660" y="749" text-anchor="middle" class="pill-red">Save Word + Context + Example</text>
 
   <!-- ==================== BAND 3: VOCAB, SRS, VOICE & STORAGE ==================== -->
-  <rect x="36" y="810" width="1128" height="330" rx="16" fill="#F3EFE7" stroke="#E3DDD2" stroke-width="1.5" />
-  <text x="58" y="838" class="band-label">3. VOCABULARY VAULT, VOICE SPACED REPETITION &amp; LOCAL PERSISTENCE</text>
+  <rect x="40" y="776" width="1240" height="312" rx="16" fill="#F3EFE7" stroke="#E3DDD2" stroke-width="1.5" />
+  <text x="62" y="804" class="band-label">3. VOCABULARY VAULT, VOICE SPACED REPETITION &amp; CLIENT PERSISTENCE</text>
 
   <!-- Box 3.1: Vocab Vault -->
-  <rect x="58" y="858" width="332" height="258" rx="12" fill="#FFFFFF" stroke="#D8D0C3" stroke-width="1.5" />
-  <text x="76" y="886" class="box-title">Vocabulary Vault</text>
-  <rect x="76" y="898" width="210" height="24" rx="12" fill="#F3EFE7" />
-  <text x="88" y="914" class="pill-text">Meaning · Context · Example</text>
-  <text x="76" y="946" class="box-text">• Word, phonetic, POS &amp; definition</text>
-  <text x="76" y="970" class="box-text">• Highlighted word in Article Context</text>
-  <text x="76" y="994" class="box-text">• Generated Example + ↻ Regenerate</text>
-  <text x="76" y="1018" class="box-text">• Search &amp; filter: All · Due · Mastered</text>
-  <text x="76" y="1042" class="box-text">• Quick-add words from external reading</text>
-  <text x="76" y="1078" class="box-text" fill="#526075">Audio: One-tap TTS pronunciation</text>
+  <rect x="62" y="822" width="368" height="244" rx="12" fill="#FFFFFF" stroke="#D8D0C3" stroke-width="1.5" />
+  <text x="82" y="850" class="box-title">Vocabulary Vault</text>
+  <rect x="82" y="862" width="210" height="24" rx="12" fill="#F3EFE7" />
+  <text x="94" y="878" class="pill-text">Meaning · Context · Example</text>
+  <text x="82" y="910" class="box-text">• Word, phonetic, POS &amp; definition</text>
+  <text x="82" y="934" class="box-text">• Highlighted word in Article Context</text>
+  <text x="82" y="958" class="box-text">• Generated Example + ↻ Regenerate</text>
+  <text x="82" y="982" class="box-text">• Search &amp; filter: All · Due · Mastered</text>
+  <text x="82" y="1006" class="box-text">• Quick-add words from external reading</text>
+  <text x="82" y="1042" class="box-text" fill="#526075">Audio: One-tap TTS pronunciation</text>
 
   <!-- Arrow 3.1 -> 3.2 -->
-  <line x1="390" y1="987" x2="432" y2="987" stroke="#526075" stroke-width="2" marker-end="url(#arrow)" />
-  <text x="411" y="975" text-anchor="middle" class="arrow-label">drill</text>
+  <line x1="430" y1="944" x2="474" y2="944" stroke="#526075" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="452" y="932" text-anchor="middle" class="arrow-label">drill</text>
 
   <!-- Box 3.2: SM-2 Spaced Repetition & Voice -->
-  <rect x="438" y="858" width="356" height="258" rx="12" fill="#172A45" />
-  <text x="458" y="886" class="box-title-light">SM-2 Review &amp; Voice Recall</text>
-  <rect x="458" y="898" width="246" height="24" rx="12" fill="#243F66" />
-  <text x="470" y="914" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#FAF8F4">Web Speech API (STT + TTS)</text>
-  <text x="458" y="946" class="box-text-light">• [Mic] Speak Meaning (SpeechRecognition)</text>
-  <text x="458" y="970" class="box-text-light">• Keyword &amp; stem recall match score %</text>
-  <text x="458" y="994" class="box-text-light">• [Type] &amp; [Flip] Flashcard recall modes</text>
-  <text x="458" y="1018" class="box-text-light">• [TTS] Listen at adjustable speed</text>
-  <text x="458" y="1042" class="box-text-light">• SM-2 grading: Again · Hard · Good · Easy</text>
-  <text x="458" y="1078" class="box-text-light" fill="#CBD5E1">Optional Cram Mode ignores due dates</text>
+  <rect x="480" y="822" width="390" height="244" rx="12" fill="#172A45" />
+  <text x="500" y="850" class="box-title-light">SM-2 Review &amp; Voice Recall</text>
+  <rect x="500" y="862" width="246" height="24" rx="12" fill="#243F66" />
+  <text x="512" y="878" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#FAF8F4">Web Speech API (STT + TTS)</text>
+  <text x="500" y="910" class="box-text-light">• [Mic] Speak Meaning (SpeechRecognition)</text>
+  <text x="500" y="934" class="box-text-light">• Keyword &amp; stem recall match score %</text>
+  <text x="500" y="958" class="box-text-light">• [Type] &amp; [Flip] Flashcard recall modes</text>
+  <text x="500" y="982" class="box-text-light">• [TTS] Listen at adjustable speed</text>
+  <text x="500" y="1006" class="box-text-light">• SM-2 grading: Again · Hard · Good · Easy</text>
+  <text x="500" y="1042" class="box-text-light" fill="#CBD5E1">Optional Cram Mode ignores due dates</text>
 
   <!-- Arrow 3.2 -> 3.3 -->
-  <line x1="794" y1="987" x2="836" y2="987" stroke="#526075" stroke-width="2" marker-end="url(#arrow)" />
-  <text x="815" y="975" text-anchor="middle" class="arrow-label">save</text>
+  <line x1="870" y1="944" x2="914" y2="944" stroke="#526075" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="892" y="932" text-anchor="middle" class="arrow-label">save</text>
 
   <!-- Box 3.3: Browser Storage & Cross-Device Sync -->
-  <rect x="842" y="858" width="300" height="258" rx="12" fill="#FFFFFF" stroke="#D8D0C3" stroke-width="1.5" />
-  <text x="860" y="886" class="box-title">Local Storage &amp; Sync</text>
-  <rect x="860" y="898" width="212" height="24" rx="12" fill="#E8F5EE" />
-  <text x="872" y="914" class="pill-green">100% Free Static Hosting</text>
-  <text x="860" y="946" class="box-text">• Browser localStorage persistence</text>
-  <text x="860" y="970" class="box-text">• Export / Import JSON backup</text>
-  <text x="860" y="994" class="box-text">• Move state: Phone ↔ Desktop</text>
-  <text x="860" y="1018" class="box-text">• Export Vocabulary to Anki .csv</text>
-  <text x="860" y="1042" class="box-text">• PWA manifest (Add to Home Screen)</text>
-  <text x="860" y="1078" class="box-text" fill="#526075">harsha63.github.io/gre-reading-app</text>
+  <rect x="920" y="822" width="338" height="244" rx="12" fill="#FFFFFF" stroke="#D8D0C3" stroke-width="1.5" />
+  <text x="940" y="850" class="box-title">Local Storage &amp; Sync</text>
+  <rect x="940" y="862" width="212" height="24" rx="12" fill="#E8F5EE" />
+  <text x="952" y="878" class="pill-green">100% Free Static Hosting</text>
+  <text x="940" y="910" class="box-text">• Browser localStorage persistence</text>
+  <text x="940" y="934" class="box-text">• Export / Import JSON backup</text>
+  <text x="940" y="958" class="box-text">• Move state: Phone ↔ Desktop</text>
+  <text x="940" y="982" class="box-text">• Export Vocabulary to Anki .csv</text>
+  <text x="940" y="1006" class="box-text">• PWA manifest (Add to Home Screen)</text>
+  <text x="940" y="1042" class="box-text" fill="#526075">harsha63.github.io/gre-reading-app</text>
+
+  <!-- ==================== BAND 4: UNDERLYING TECH STACK ==================== -->
+  <rect x="40" y="1110" width="1240" height="178" rx="16" fill="#FFFFFF" stroke="#172A45" stroke-width="1.5" />
+  <text x="62" y="1138" class="band-label">4. UNDERLYING TECH STACK SUMMARY (ZERO SERVER / ZERO SUBSCRIPTION)</text>
+
+  <!-- Stack Card 1: Frontend & Mobile -->
+  <rect x="62" y="1154" width="286" height="114" rx="10" fill="#FAF8F4" stroke="#D8D0C3" stroke-width="1.2" />
+  <text x="78" y="1177" class="stack-title">Frontend &amp; Mobile UI</text>
+  <text x="78" y="1199" class="stack-text">• HTML5, CSS3 (Grid, Variables)</text>
+  <text x="78" y="1219" class="stack-text">• Vanilla ES6+ JavaScript (no bundler)</text>
+  <text x="78" y="1239" class="stack-text">• PWA Web App Manifest (manifest.json)</text>
+  <text x="78" y="1259" class="stack-text">• Responsive Mobile Bottom Nav</text>
+
+  <!-- Stack Card 2: Automation & Scraping -->
+  <rect x="364" y="1154" width="286" height="114" rx="10" fill="#FAF8F4" stroke="#D8D0C3" stroke-width="1.2" />
+  <text x="380" y="1177" class="stack-title">Curation &amp; Hosting</text>
+  <text x="380" y="1199" class="stack-text">• GitHub Pages (Static CDN)</text>
+  <text x="380" y="1219" class="stack-text">• GitHub Actions (Daily Cron CI)</text>
+  <text x="380" y="1239" class="stack-text">• Python 3.12 stdlib (urllib, xml, html)</text>
+  <text x="380" y="1259" class="stack-text">• Static JSON data store (data/*.json)</text>
+
+  <!-- Stack Card 3: APIs & NLP -->
+  <rect x="666" y="1154" width="286" height="114" rx="10" fill="#FAF8F4" stroke="#D8D0C3" stroke-width="1.2" />
+  <text x="682" y="1177" class="stack-title">Lexicon &amp; Feed APIs</text>
+  <text x="682" y="1199" class="stack-text">• Free Dictionary API (dictionaryapi.dev)</text>
+  <text x="682" y="1219" class="stack-text">• Datamuse API + Offline GRE Lexicon</text>
+  <text x="682" y="1239" class="stack-text">• rss2json CORS bridge (live refresh)</text>
+  <text x="682" y="1259" class="stack-text">• Optional Gemini 2.5 Flash REST API</text>
+
+  <!-- Stack Card 4: Browser Capabilities -->
+  <rect x="968" y="1154" width="290" height="114" rx="10" fill="#FAF8F4" stroke="#D8D0C3" stroke-width="1.2" />
+  <text x="984" y="1177" class="stack-title">Speech, SRS &amp; Storage</text>
+  <text x="984" y="1199" class="stack-text">• Web Speech API: SpeechRecognition (STT)</text>
+  <text x="984" y="1219" class="stack-text">• Web Speech API: speechSynthesis (TTS)</text>
+  <text x="984" y="1239" class="stack-text">• SM-2 Spaced Repetition Algorithm</text>
+  <text x="984" y="1259" class="stack-text">• localStorage + Blob JSON / Anki CSV</text>
 </svg>
