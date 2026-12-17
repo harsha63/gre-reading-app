@@ -5,6 +5,12 @@
 
 A zero-subscription static web app built for GRE reading consistency, contextual vocabulary mining, and voice-enabled spaced repetition.
 
+## High-Level Architecture
+
+![LexisDaily High-Level Architecture](./docs/architecture.png)
+
+*(Vector source: [`docs/architecture.svg`](./docs/architecture.svg))*
+
 ## Features
 
 1. **Daily Reading Streak (`2 Short` or `1 Long` per day)**
