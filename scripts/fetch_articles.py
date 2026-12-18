@@ -2,17 +2,19 @@
 """Daily GRE article curator for LexisDaily.
 
 Fetches candidate articles from Scientific American, The Economist,
-The Atlantic (World), and Arts & Letters Daily, verifies free accessibility
-without subscription, classifies Short vs. Long reading time, and writes
-data/articles.json for static hosting (e.g. GitHub Pages).
+The Atlantic (World), and Arts & Letters Daily, filters out podcasts/audio
+and paywalled/gated pages, scopes extraction to the article body, preserves
+full paragraph arrays, and writes data/articles.json for static hosting.
 """
 
 from __future__ import annotations
 
 import datetime as dt
 import email.utils
+import gzip
 import hashlib
 import html
+import io
 import json
 import re
 import urllib.error
@@ -27,8 +29,10 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT_DIR / "data" / "articles.json"
 
 REQUEST_TIMEOUT = 15
+MAX_DOWNLOAD_BYTES = 3_000_000
+MAX_PARAGRAPHS_PER_ARTICLE = 120
 USER_AGENT = (
-    "Mozilla/5.0 (compatible; LexisDailyBot/1.0; +https://github.com/)"
+    "Mozilla/5.0 (compatible; LexisDailyBot/1.1; +https://github.com/)"
 )
 
 PAYWALLED_DOMAINS = {
@@ -43,7 +47,6 @@ PAYWALLED_DOMAINS = {
     "foreignpolicy.com",
     "thetimes.co.uk",
     "telegraph.co.uk",
-    "harper's.org",
     "harpers.org",
     "thetls.co.uk",
 }
@@ -68,6 +71,22 @@ OPEN_ESSAY_DOMAINS = {
     "lithub.com",
 }
 
+AUDIO_URL_RE = re.compile(
+    r"(?i)("
+    r"/(podcasts?|audio|video|listen|episodes?|radio|recordings?)(/|$)|"
+    r"acast\.com|megaphone\.fm|libsyn\.com|soundcloud\.com|spotify\.com/episode|"
+    r"\.(mp3|m4a|aac|ogg|opus|wav|flac)(\?|$)"
+    r")"
+)
+
+PODCAST_META_RE = re.compile(
+    r"(?i)("
+    r"\b(podcast|episode|audio edition|listen now|hosted on acast|"
+    r"the intelligence|checks and balance|boss bar|babbage)\b|"
+    r"\b\d+\s*min\s+listen\b"
+    r")"
+)
+
 PAYWALL_PATTERNS = re.compile(
     r"(?i)("
     r"isAccessibleForFree[\"']?\s*:\s*false|"
@@ -90,8 +109,8 @@ SOURCES = [
         "sourceKey": "sciam",
         "source": "Scientific American",
         "feeds": [
-            "http://rss.sciam.com/ScientificAmerican-Global",
             "https://www.scientificamerican.com/platform/syndication/rss/",
+            "http://rss.sciam.com/ScientificAmerican-Global",
         ],
     },
     {
@@ -124,27 +143,46 @@ SOURCES = [
 
 
 class ArticleHTMLParser(HTMLParser):
-    """Lightweight HTML parser extracting <p> paragraphs, JSON-LD blocks, and title."""
+    """HTML parser that scopes paragraphs to <article>/<main> when available."""
 
     def __init__(self) -> None:
-        super().__init__()
+        super().__init__(convert_charrefs=True)
         self.in_p = False
         self.in_ld_json = False
         self.skip_depth = 0
+        self.article_depth = 0
+        self.main_depth = 0
+        self.has_audio_tag = False
+
         self.current_p: list[str] = []
         self.current_ld: list[str] = []
-        self.paragraphs: list[str] = []
+
+        self.scoped_paragraphs: list[str] = []
+        self.fallback_paragraphs: list[str] = []
         self.json_lds: list[str] = []
         self.links: list[tuple[str, str]] = []
+
         self.in_a = False
         self.current_href = ""
         self.current_a_text: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        attr_map = dict(attrs)
+        attr_map = {k.lower(): v for k, v in attrs}
         lower_tag = tag.lower()
+
+        if lower_tag in {"audio", "source"}:
+            src = (attr_map.get("src") or "").lower()
+            mime = (attr_map.get("type") or "").lower()
+            if lower_tag == "audio" or mime.startswith("audio/") or AUDIO_URL_RE.search(src):
+                self.has_audio_tag = True
+
+        if lower_tag == "article":
+            self.article_depth += 1
+        elif lower_tag == "main" or attr_map.get("role") == "main":
+            self.main_depth += 1
+
         if lower_tag in {"script", "style", "noscript", "nav", "footer", "aside", "header"}:
-            if lower_tag == "script" and attr_map.get("type") == "application/ld+json":
+            if lower_tag == "script" and (attr_map.get("type") or "").lower() == "application/ld+json":
                 self.in_ld_json = True
                 self.current_ld = []
             else:
@@ -159,6 +197,7 @@ class ArticleHTMLParser(HTMLParser):
 
     def handle_endtag(self, tag: str) -> None:
         lower_tag = tag.lower()
+
         if lower_tag in {"script", "style", "noscript", "nav", "footer", "aside", "header"}:
             if lower_tag == "script" and self.in_ld_json:
                 self.in_ld_json = False
@@ -171,12 +210,20 @@ class ArticleHTMLParser(HTMLParser):
             self.in_p = False
             text = clean_whitespace("".join(self.current_p))
             if len(text.split()) >= 12 and not PROMO_PARAGRAPH_PATTERNS.search(text):
-                self.paragraphs.append(text)
+                if self.article_depth > 0 or self.main_depth > 0:
+                    self.scoped_paragraphs.append(text)
+                else:
+                    self.fallback_paragraphs.append(text)
         elif lower_tag == "a" and self.in_a:
             self.in_a = False
             label = clean_whitespace("".join(self.current_a_text))
             if self.current_href and label:
                 self.links.append((self.current_href, label))
+
+        if lower_tag == "article" and self.article_depth > 0:
+            self.article_depth -= 1
+        elif lower_tag == "main" and self.main_depth > 0:
+            self.main_depth -= 1
 
     def handle_data(self, data: str) -> None:
         if self.in_ld_json:
@@ -186,6 +233,10 @@ class ArticleHTMLParser(HTMLParser):
         if self.in_a and self.skip_depth == 0:
             self.current_a_text.append(data)
 
+    @property
+    def paragraphs(self) -> list[str]:
+        return self.scoped_paragraphs if self.scoped_paragraphs else self.fallback_paragraphs
+
 
 def clean_whitespace(text: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(text or "")).strip()
@@ -194,6 +245,18 @@ def clean_whitespace(text: str) -> str:
 def strip_html(raw_html: str) -> str:
     text = re.sub(r"<[^>]+>", " ", raw_html or "")
     return clean_whitespace(text)
+
+
+def extract_feed_paragraphs(raw_html: str) -> list[str]:
+    if not raw_html:
+        return []
+    parser = ArticleHTMLParser()
+    parser.feed(raw_html)
+    paras = parser.paragraphs
+    if paras:
+        return paras
+    fallback = strip_html(raw_html)
+    return [fallback] if len(fallback.split()) >= 40 else []
 
 
 def canonicalize_url(url: str) -> str:
@@ -225,19 +288,31 @@ def domain_of(url: str) -> str:
     return host[4:] if host.startswith("www.") else host
 
 
+def decode_body(raw_bytes: bytes, content_encoding: str) -> bytes:
+    enc = (content_encoding or "").lower()
+    if "gzip" in enc:
+        try:
+            return gzip.GzipFile(fileobj=io.BytesIO(raw_bytes)).read()
+        except OSError:
+            return raw_bytes
+    return raw_bytes
+
+
 def fetch_url(url: str) -> tuple[str, str]:
     req = urllib.request.Request(
         url,
         headers={
             "User-Agent": USER_AGENT,
             "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Encoding": "gzip, identity",
         },
     )
     with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT) as resp:
         final_url = resp.geturl()
+        raw_bytes = resp.read(MAX_DOWNLOAD_BYTES)
+        decoded = decode_body(raw_bytes, resp.headers.get("Content-Encoding", ""))
         charset = resp.headers.get_content_charset() or "utf-8"
-        raw = resp.read(1_500_000).decode(charset, errors="replace")
-        return final_url, raw
+        return final_url, decoded.decode(charset, errors="replace")
 
 
 def parse_iso_date(raw_date: str | None) -> str:
@@ -260,6 +335,22 @@ def parse_iso_date(raw_date: str | None) -> str:
         return dt.datetime.now(dt.timezone.utc).isoformat()
 
 
+def is_podcast_candidate(item: dict[str, str]) -> bool:
+    url = item.get("url", "")
+    enc_url = item.get("enclosureUrl", "")
+    enc_type = (item.get("enclosureType") or "").lower()
+    categories = (item.get("categories") or "").lower()
+    text = f"{item.get('title', '')} {item.get('summary', '')} {categories}"
+
+    if AUDIO_URL_RE.search(url) or AUDIO_URL_RE.search(enc_url):
+        return True
+    if enc_type.startswith(("audio/", "video/")):
+        return True
+    if any(tok in categories for tok in ("podcast", "audio", "video")):
+        return True
+    return bool(PODCAST_META_RE.search(text))
+
+
 def parse_feed_items(xml_text: str) -> list[dict[str, str]]:
     """Parse RSS 2.0 or Atom feed XML into uniform candidate dictionaries."""
     items: list[dict[str, str]] = []
@@ -274,42 +365,86 @@ def parse_feed_items(xml_text: str) -> list[dict[str, str]]:
                 entry.findtext("atom:title", default="", namespaces=ns)
                 or entry.findtext("title", default="")
             )
-            link_el = entry.find("atom:link[@rel='alternate']", ns) or entry.find("atom:link", ns) or entry.find("link")
+            link_el = (
+                entry.find("atom:link[@rel='alternate']", ns)
+                or entry.find("atom:link", ns)
+                or entry.find("link")
+            )
             link = (link_el.attrib.get("href", "") if link_el is not None else "").strip()
-            summary = strip_html(
-                entry.findtext("atom:summary", default="", namespaces=ns)
-                or entry.findtext("atom:content", default="", namespaces=ns)
+            enc_el = entry.find("atom:link[@rel='enclosure']", ns)
+            enc_url = (enc_el.attrib.get("href", "") if enc_el is not None else "").strip()
+            enc_type = (enc_el.attrib.get("type", "") if enc_el is not None else "").strip()
+
+            raw_content = (
+                entry.findtext("atom:content", default="", namespaces=ns)
+                or entry.findtext("atom:summary", default="", namespaces=ns)
                 or entry.findtext("summary", default="")
             )
+            summary = strip_html(raw_content)
+            cats = [
+                clean_whitespace(c.attrib.get("term") or c.text or "")
+                for c in entry.findall("atom:category", ns)
+            ]
             pub = (
                 entry.findtext("atom:published", default="", namespaces=ns)
                 or entry.findtext("atom:updated", default="", namespaces=ns)
                 or entry.findtext("updated", default="")
             )
             if title and link:
-                items.append({"title": title, "url": link, "summary": summary, "publishedAt": parse_iso_date(pub)})
+                items.append(
+                    {
+                        "title": title,
+                        "url": link,
+                        "summary": summary,
+                        "rawContent": raw_content,
+                        "enclosureUrl": enc_url,
+                        "enclosureType": enc_type,
+                        "categories": " ".join(c for c in cats if c),
+                        "publishedAt": parse_iso_date(pub),
+                    }
+                )
     else:
         channel = root.find("channel")
         rss_items = channel.findall("item") if channel is not None else root.findall(".//item")
         for item in rss_items:
             title = clean_whitespace(item.findtext("title", default=""))
             link = clean_whitespace(item.findtext("link", default=""))
-            summary = strip_html(
-                item.findtext("description", default="")
-                or item.findtext("{http://purl.org/rss/1.0/modules/content/}encoded", default="")
+            enc_el = item.find("enclosure")
+            enc_url = (enc_el.attrib.get("url", "") if enc_el is not None else "").strip()
+            enc_type = (enc_el.attrib.get("type", "") if enc_el is not None else "").strip()
+
+            raw_content = (
+                item.findtext("{http://purl.org/rss/1.0/modules/content/}encoded", default="")
+                or item.findtext("description", default="")
             )
+            summary = strip_html(item.findtext("description", default="") or raw_content)
+            cats = [clean_whitespace(c.text or "") for c in item.findall("category")]
             pub = (
                 item.findtext("pubDate", default="")
                 or item.findtext("{http://purl.org/dc/elements/1.1/}date", default="")
             )
             if title and link:
-                items.append({"title": title, "url": link, "summary": summary, "publishedAt": parse_iso_date(pub)})
+                items.append(
+                    {
+                        "title": title,
+                        "url": link,
+                        "summary": summary,
+                        "rawContent": raw_content,
+                        "enclosureUrl": enc_url,
+                        "enclosureType": enc_type,
+                        "categories": " ".join(c for c in cats if c),
+                        "publishedAt": parse_iso_date(pub),
+                    }
+                )
 
     return items
 
 
-def check_json_ld_free(json_lds: list[str]) -> bool | None:
-    """Return True if explicitly free, False if explicitly paywalled, None if unspecified."""
+def inspect_json_ld(json_lds: list[str]) -> tuple[bool | None, bool]:
+    """Return (is_accessible_for_free, is_audio_or_podcast)."""
+    free_status: bool | None = None
+    is_audio = False
+
     for block in json_lds:
         try:
             payload = json.loads(block)
@@ -319,49 +454,73 @@ def check_json_ld_free(json_lds: list[str]) -> bool | None:
         for node in nodes:
             if not isinstance(node, dict):
                 continue
+            node_type = node.get("@type", "")
+            types = [node_type] if isinstance(node_type, str) else (node_type if isinstance(node_type, list) else [])
+            if any(t in {"PodcastEpisode", "PodcastSeries", "AudioObject"} for t in types):
+                is_audio = True
             val = node.get("isAccessibleForFree")
             if isinstance(val, bool):
-                return val
-            if isinstance(val, str):
+                free_status = val
+            elif isinstance(val, str):
                 if val.lower() == "false":
-                    return False
-                if val.lower() == "true":
-                    return True
-    return None
+                    free_status = False
+                elif val.lower() == "true":
+                    free_status = True
+
+    return free_status, is_audio
 
 
-def verify_free_article(candidate: dict[str, str], source_cfg: dict[str, Any]) -> dict[str, Any] | None:
-    """Fetch candidate URL, reject paywalled articles, and extract readable GRE text."""
+def verify_free_article(
+    candidate: dict[str, str],
+    source_cfg: dict[str, Any],
+    existing_ids: set[str],
+) -> dict[str, Any] | None:
+    """Fetch candidate URL, reject podcasts/paywalls, and extract full article text."""
+    if is_podcast_candidate(candidate):
+        return None
+
     url = candidate["url"]
-    dom = domain_of(url)
-    if dom in PAYWALLED_DOMAINS:
+    if domain_of(url) in PAYWALLED_DOMAINS:
         return None
 
     try:
         final_url, html_text = fetch_url(url)
-    except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, ValueError):
+    except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, ValueError, OSError):
         return None
 
-    final_dom = domain_of(final_url)
+    final_canon = canonicalize_url(final_url)
+    final_id = url_id(final_canon)
+    if final_id in existing_ids:
+        return None
+
+    final_dom = domain_of(final_canon)
     if final_dom in PAYWALLED_DOMAINS:
+        return None
+    if AUDIO_URL_RE.search(final_canon):
         return None
 
     parser = ArticleHTMLParser()
     parser.feed(html_text)
-    paragraphs = parser.paragraphs
-    joined = " ".join(paragraphs)
-    word_count = len(joined.split())
 
-    ld_free = check_json_ld_free(parser.json_lds)
+    ld_free, ld_audio = inspect_json_ld(parser.json_lds)
+    if ld_audio or parser.has_audio_tag:
+        return None
     if ld_free is False:
         return None
 
+    paragraphs = parser.paragraphs
+    if len(" ".join(paragraphs).split()) < 220:
+        feed_paras = extract_feed_paragraphs(candidate.get("rawContent", ""))
+        if len(" ".join(feed_paras).split()) > len(" ".join(paragraphs).split()):
+            paragraphs = feed_paras
+
+    joined = " ".join(paragraphs)
+    word_count = len(joined.split())
+
     has_paywall_signal = bool(PAYWALL_PATTERNS.search(html_text))
     if has_paywall_signal and ld_free is not True:
-        # Strict check: reject metered/paywalled pages unless explicitly free and substantial
         if word_count < 450:
             return None
-        # Even if >= 450 words, SciAm/Economist/Atlantic paywall markers mean gated content
         if final_dom in {"scientificamerican.com", "economist.com", "theatlantic.com"}:
             return None
 
@@ -370,18 +529,24 @@ def verify_free_article(candidate: dict[str, str], source_cfg: dict[str, Any]) -
 
     length_type = "long" if word_count >= 1100 else "short"
     read_time_min = max(2, round(word_count / 220))
-    access_status = "free_verified" if (ld_free is True or final_dom in OPEN_ESSAY_DOMAINS) else "free_checked"
+    access_status = (
+        "free_verified"
+        if (ld_free is True or final_dom in OPEN_ESSAY_DOMAINS)
+        else "free_checked"
+    )
 
     summary = candidate.get("summary") or (paragraphs[0][:240] + "..." if paragraphs else "")
     if len(summary) > 260:
         summary = summary[:257].rsplit(" ", 1)[0] + "..."
 
+    kept_paragraphs = paragraphs[:MAX_PARAGRAPHS_PER_ARTICLE]
+
     return {
-        "id": url_id(final_url),
+        "id": final_id,
         "sourceKey": source_cfg["sourceKey"],
         "source": source_cfg["source"],
         "title": candidate["title"],
-        "url": canonicalize_url(final_url),
+        "url": final_canon,
         "publishedAt": candidate["publishedAt"],
         "lengthType": length_type,
         "wordCount": word_count,
@@ -389,11 +554,13 @@ def verify_free_article(candidate: dict[str, str], source_cfg: dict[str, Any]) -
         "accessStatus": access_status,
         "isStarter": False,
         "summary": summary,
-        "paragraphs": paragraphs[:24],
+        "paragraphs": kept_paragraphs,
+        "excerptParagraphs": kept_paragraphs[:4],
+        "isTruncated": len(paragraphs) > MAX_PARAGRAPHS_PER_ARTICLE,
     }
 
 
-def fetch_source_candidates(source_cfg: dict[str, Any], limit: int = 12) -> list[dict[str, str]]:
+def fetch_source_candidates(source_cfg: dict[str, Any], limit: int = 16) -> list[dict[str, str]]:
     candidates: list[dict[str, str]] = []
     seen_urls: set[str] = set()
 
@@ -405,6 +572,8 @@ def fetch_source_candidates(source_cfg: dict[str, Any], limit: int = 12) -> list
             continue
 
         for item in items:
+            if is_podcast_candidate(item):
+                continue
             if source_cfg.get("worldFilter"):
                 lowered = item["url"].lower()
                 if not any(tok in lowered for tok in ("/international/", "/world/", "/global/")):
@@ -425,17 +594,22 @@ def fetch_source_candidates(source_cfg: dict[str, Any], limit: int = 12) -> list
             parser.feed(page_html)
             for href, label in parser.links:
                 if href.startswith("http") and "aldaily.com" not in href and len(label.split()) >= 5:
+                    cand = {
+                        "title": label,
+                        "url": href,
+                        "summary": "Curated essay linked from Arts & Letters Daily.",
+                        "rawContent": "",
+                        "enclosureUrl": "",
+                        "enclosureType": "",
+                        "categories": "",
+                        "publishedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
+                    }
+                    if is_podcast_candidate(cand):
+                        continue
                     canon = canonicalize_url(href)
                     if canon not in seen_urls:
                         seen_urls.add(canon)
-                        candidates.append(
-                            {
-                                "title": label,
-                                "url": href,
-                                "summary": "Curated essay linked from Arts & Letters Daily.",
-                                "publishedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
-                            }
-                        )
+                        candidates.append(cand)
                 if len(candidates) >= limit:
                     break
         except Exception:
@@ -461,13 +635,14 @@ def run_update() -> int:
 
     new_count = 0
     for source_cfg in SOURCES:
-        candidates = fetch_source_candidates(source_cfg, limit=12)
+        candidates = fetch_source_candidates(source_cfg, limit=16)
         verified_for_source = 0
         for cand in candidates:
             cid = url_id(cand["url"])
             if cid in archive:
                 continue
-            verified = verify_free_article(cand, source_cfg)
+            existing_ids = set(archive.keys())
+            verified = verify_free_article(cand, source_cfg, existing_ids)
             if verified:
                 archive[verified["id"]] = verified
                 verified_for_source += 1
@@ -481,7 +656,6 @@ def run_update() -> int:
         reverse=True,
     )[:140]
 
-    # Keep starter passages appended as fallback if live pool is empty for any source
     combined = live_articles + starters
     output = {
         "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
